@@ -1,0 +1,9 @@
+metric,value
+months,14
+candidate_communities,63792
+training_observations,213492
+testing_observations,34866
+test_month,2024-04
+baseline_macro_f1,0.19720471804814996
+random_forest_macro_f1,0.43834069820454324
+balanced_accuracy,0.4463784603185741

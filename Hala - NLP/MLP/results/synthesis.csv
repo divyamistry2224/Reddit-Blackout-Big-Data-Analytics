@@ -1,0 +1,9 @@
+question,finding,evidence,verdict
+Q5 (updated),Blackout length vs activity through July 2024 (vs similar-sized open subs),mean ≤2 days (planned): +29.3%; 3–7 days: +24.4%; 8–14 days: +7.7%; >14 days: -30.6% | median ≤2 days (planned): +6.6%; 3–7 days: +2.1%; 8–14 days: -4.0%; >14 days: -13.1%; per doubling of days dark -16.5% (p=2.4e-13); GBT ΔR² from blackout length -0.002,Behaviour (comment counts do not depend on vote timing; Aug 2023 onward collected promptly)
+Q6/ledger,Deleted-comment rate and score validity by month,"deleted 3.08% (Jun 23) → 0.62% (Aug 23); frozen months: ['2023-08', '2023-09', '2023-10']",Measurement change (collection timing)
+Q7,Volume of talk about Reddit itself,peak 2023-06 at 1.6× the 2024 level (overwrites removed),"Real change (attention spike), text-based"
+Q7,Protest overwrites in platform talk,0.2% of June texts vs 0.00% from Nov 2023,Measurement artifact (late collection preserved overwrites)
+Q7,Sentiment gap toward the platform,gap June -0.156 vs 2024 mean -0.111; June with overwrites kept -0.091 vs removed -0.091,Real shift if the gap moves after removing overwrites; otherwise artifact
+Q8,"Tone vs score (toxicity, per SD)",valid months +0.0026; frozen months -0.0009,Link exists only where votes were measured; frozen months are a placebo
+Q13,Virality is predictable before votes,"AP 0.301 vs base 0.058 (title-only 0.099, first-hour-only 0.272)",Behavioural signal; compare by cohort in §5.4
+Q14,Controversy is predictable before votes,AP 0.054 vs base 0.024,Behavioural signal; labels usable only in score-valid months

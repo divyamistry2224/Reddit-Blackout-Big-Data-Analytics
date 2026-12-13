@@ -1,0 +1,168 @@
+# Technical Appendix
+
+## Data Processing
+
+The Reddit dataset was processed using PySpark on AWS EC2,
+with Parquet files accessed through requester-pays Amazon S3.
+
+Monthly aggregates were cached to avoid repeated processing.
+Feature datasets were transferred locally for statistical
+analysis, NLP, machine learning and visualization.
+
+## Q3: Comment Concentration
+
+- Monthly author-level comment counts.
+- Top 1% of authors, rounded up.
+- Minimum 100 eligible authors in every analyzed month.
+- Exclusion of user-profile and identified NSFW communities.
+- Matched-community comparison across months.
+- Concentration comparison by community size.
+
+## Q4: Activity Spike Detection
+
+- Combined daily comment and submission activity.
+- Top 500 communities by activity.
+- Trailing 28-day activity baseline.
+- Minimum daily activity of 100 records.
+- Minimum baseline activity of 20 records.
+- Activity at least twice the baseline.
+- Z-score greater than 3.
+- Detection begins August 1, 2023.
+- Baseline excludes the current observation.
+- Candidate dates require at least three spiking communities
+  and the empirical 95th-percentile count threshold.
+- Highest-ranked five dates, including boundary ties.
+- Six dates and 84 community-date pairs analyzed using NLP.
+- TF-IDF unigram and bigram analysis of submission titles.
+- Up to 500 sampled titles per community-date pair.
+- Manual inspection of representative titles.
+
+## Q9: AI Discussion and Sentiment
+
+- Keyword-based identification of AI-related comments.
+- Normalized mentions per 1,000 eligible comments.
+- Deterministic sampling within subreddits.
+- VADER compound sentiment scoring.
+- Positive, neutral and negative sentiment classification.
+- Comparison across five community categories.
+
+## Q10: Linguistic Engagement Analysis
+
+- Deterministic sampling of submissions.
+- Title length, questions, numbers and exclamation marks.
+- Emotional language measured using VADER.
+- Engagement ranking within subreddit-month groups.
+- High-engagement classification based on relative rank.
+- Spearman rank correlation for title length.
+
+## Q15: User Behavioral Clustering
+
+- Deterministic author sampling.
+- Six behavioral activity features.
+- Log transformation of skewed count features.
+- StandardScaler feature normalization.
+- K-Means clustering with k between 3 and 6.
+- Silhouette score for model selection.
+- PCA for visualization of cluster separation.
+
+## Q16: Community Health Forecasting
+
+- Monthly subreddit activity panel.
+- Comment volume and distinct active authors.
+- Monthly growth rates and comment concentration.
+- Average comment activity over the following three months.
+- Growing: future activity increases by more than 10%.
+- Declining: future activity decreases by more than 10%.
+- Stable: activity changes within 10%.
+- Chronological training and testing.
+- Random Forest and majority-class baseline.
+- Macro F1, balanced accuracy and confusion matrix.
+
+## Software
+
+Python, PySpark, Pandas, NumPy, scikit-learn,
+VADER, Matplotlib, PyArrow, Jupyter and AWS S3.
+
+## Final Model Evaluation
+
+The Q16 Random Forest used 150 trees, maximum depth
+of 10, minimum leaf size of 20 and balanced class weights.
+
+Training observations: 213,492.
+Testing observations: 34,866.
+Held-out forecast month: April 2024.
+
+Baseline macro F1: 0.1972.
+Random Forest macro F1: 0.4383.
+Balanced accuracy: 0.4464.
+
+## Methodological Limitations
+
+- Q3 NSFW classification uses three sampled months.
+- Q4 coincident activity does not establish causation.
+- Q9 VADER measures general textual sentiment.
+- Q10 associations do not establish causal effects.
+- Q15 behavioral clusters cannot confirm bot identity.
+- Q16 does not include reply depth.
+- Q16 uses future commenting activity as a health proxy.
+- Sampled NLP analyses and single-month forecast evaluation limit generalization.
+
+## Computational Environment
+
+AWS EC2 t3.large, PySpark 4.3.0, Hadoop 3.5.0,
+Python 3.12 and requester-pays S3.
+
+Local analysis used Python 3.13 on Apple Silicon,
+with Jupyter and Quarto for reproducible reporting.
+
+Local package versions are recorded in
+requirements-divya.txt.
+
+## Spark Infrastructure and Performance Decisions
+
+Large-scale processing was performed on a single AWS
+EC2 t3.large instance with 2 vCPUs, 7.6 GiB of usable
+system memory and a 96 GB root volume.
+
+The environment used PySpark 4.3.0, Hadoop 3.5.0
+and Python 3.12.
+
+The source archive contains approximately 446 GiB
+of Reddit comments and submissions in Parquet format.
+
+### Performance Decisions
+
+- Read source data directly from requester-pays S3.
+- Process individual year and month partitions.
+- Select only columns required for each analysis.
+- Store intermediate monthly and daily aggregates.
+- Skip completed partitions using completion markers.
+- Transfer compact aggregates to the local machine.
+- Use deterministic sampling for text and user modeling.
+- Run computationally expensive Spark jobs sequentially
+  to avoid competing for limited instance resources.
+
+These decisions reduced repeated source scans and
+avoided downloading the complete archive locally.
+
+### Timezone
+
+Our Spark processing uses UTC. Other group analyses
+use America/New_York. Daily event boundaries may
+therefore differ slightly across analyses.
+
+
+## Analytical Implementation
+
+| Analysis | Source Code |
+|---|---|
+| Spark aggregation | [Aggregation script](scripts/01_aggregate_reddit.py) |
+| Q3 | [Concentration](scripts/02_q3_concentration.py) |
+| Q3 community size | [Size analysis](scripts/12_q3_community_size.py) |
+| Q4 | [Spike detection](scripts/03_q4_spikes.py) |
+| Q4 NLP | [Event verification](scripts/04_q4_nlp.py) |
+| Feature extraction | [Extraction script](scripts/05_extract_features.py) |
+| Q9 | [AI sentiment](scripts/08_q9_ai_sentiment.py) |
+| Q10 | [Title engagement](scripts/09_q10_title_features.py) |
+| Q15 | [User clustering](scripts/10_q15_user_clustering.py) |
+| Q16 | [Health forecasting](scripts/06_q16_health.py) |

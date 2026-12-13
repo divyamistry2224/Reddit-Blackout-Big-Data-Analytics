@@ -1,0 +1,155 @@
+# Q4: Cross-Subreddit Activity Spikes
+
+## Research Question
+
+Which dates exhibit unusually high activity across
+multiple Reddit communities, and do these increases
+reflect shared external events?
+
+## Methodology
+
+Daily comment and submission counts were aggregated
+from June 2023 through July 2024.
+
+The 500 most active communities were selected using
+the complete observation period. Missing community-day
+observations were represented as zero activity.
+
+A trailing 28-day baseline was calculated using only
+previous observations. Event detection began on
+August 1, 2023, preventing the June blackout period
+from directly entering the rolling detection baseline.
+
+A community-day was eligible for spike detection when:
+
+- Baseline mean activity was at least 20.
+- Baseline standard deviation was greater than zero.
+- Daily activity was at least 100.
+- Daily activity was at least twice its baseline mean.
+- The activity z-score exceeded 3.
+
+Candidate dates required at least three spiking
+communities and a spiking-community count at or above
+the empirical 95th percentile.
+
+## Results
+
+The analysis identified 22 candidate dates.
+
+The two strongest dates were August 31, 2023 and
+July 14, 2024, each with 18 simultaneously spiking
+communities.
+
+| Date | Spiking communities | Eligible communities | Share |
+|---|---:|---:|---:|
+| 2023-08-31 | 18 | 495 | 3.64% |
+| 2024-07-14 | 18 | 496 | 3.63% |
+| 2023-08-04 | 12 | 493 | 2.43% |
+| 2023-08-06 | 12 | 494 | 2.43% |
+| 2023-08-11 | 12 | 495 | 2.42% |
+| 2023-09-06 | 12 | 495 | 2.42% |
+
+The highest-ranked five dates were selected for NLP
+analysis, including all dates tied at the selection
+boundary. This produced six dates and 84 unique
+community-date pairs.
+
+![Daily cross-subreddit activity spikes](figures/final-divya/q4_cross_subreddit_spikes.png)
+
+![Highest-ranked activity spike dates](figures/final-divya/q4_top_spike_dates.png)
+
+## NLP Event Verification
+
+Submission titles were extracted from the relevant
+monthly S3 partitions using exact date and subreddit
+matching.
+
+Up to 500 titles per community-date pair were
+deterministically sampled for keyword extraction.
+
+TF-IDF was applied to unigrams and bigrams after
+tokenization and stopword removal.
+
+The analysis produced:
+
+- 84 community-date title-count records.
+- 829 ranked keyword records.
+- 840 representative title records.
+
+Five shared discussion topics were identified through
+keyword extraction and representative title inspection.
+
+| Date | Shared topic | Matching titles | Communities |
+|---|---|---:|---:|
+| 2023-08-04 | Pokemon GO Cresselia raids | 11 | 2 |
+| 2023-08-06 | WWE SummerSlam | 7 | 2 |
+| 2023-08-11 | Moises Caicedo transfer negotiations | 12 | 3 |
+| 2023-08-31 | Starfield release and early access | 6 | 2 |
+| 2024-07-14 | Pokemon GO Fest Necrozma raids | 17 | 2 |
+
+A total of 53 sampled title records matched the
+selected event-identification rules.
+
+Starfield evidence includes both explicit game mentions
+and contextual release-related language. Matching
+title counts are descriptive and may include duplicate
+or closely related discussions.
+
+Numeric friend codes were removed from the selected
+published title evidence.
+
+## Other Candidate Topics
+
+The July 14, 2024 keywords also indicated substantial
+political-news discussion across political, news and
+general-interest communities.
+
+This topic was identified through TF-IDF keywords but
+was not included in the 53 manually selected title
+evidence records.
+
+September 6, 2023 displayed several unrelated topics,
+including sports, entertainment, finance and everyday
+discussion. No single shared event was established
+from the inspected evidence.
+
+## Interpretation
+
+The results demonstrate that simultaneous activity
+spikes can reflect shared external discussions,
+community-specific events or unrelated increases
+occurring on the same date.
+
+Even on the strongest candidate dates, fewer than
+4% of eligible communities experienced detected spikes.
+
+Therefore, the observed increases are better interpreted
+as localized activity bursts rather than evidence of
+a platform-wide behavioral shift.
+
+## Limitations
+
+The analysis is restricted to the 500 most active
+communities and uses a fixed rolling-baseline detector.
+
+Title sampling, TF-IDF keywords and manual event
+identification provide descriptive evidence rather than
+a comprehensive measurement of event-related activity.
+
+The presence of related discussions does not establish
+that the corresponding event caused the observed spike.
+
+The findings also cannot establish whether these activity
+patterns were caused by the June 2023 blackout.
+
+
+## External Event References
+
+- [Pokemon GO: Cresselia raid dates](https://www.pokemon.com/us/features/cresselia-pokemon-go-raid-battle-tips)
+- [WWE: SummerSlam 2023 results](https://www.wwe.com/shows/summerslam/article/full-summerslam-2023-results)
+- [Sky Sports: Caicedo transfer negotiations](https://www.skysports.com/transfer/news/12691/12937675/moises-caicedo-liverpool-agree-british-record-110m-fee-with-brighton-to-sign-midfielder)
+- [Bethesda: Starfield launch details](https://bethesda.net/en-US/news/starfield-launch-details-pc-specs-and-more)
+- [Pokemon GO Fest 2024 event details](https://pokemongo.com/news/go-fest-2024-ultra-unlock-challenges)
+
+These references establish event timing, not causal
+relationships between events and Reddit activity.

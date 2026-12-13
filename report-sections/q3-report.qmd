@@ -1,0 +1,70 @@
+# Q3. Concentration of Commenting Among the Top 1% of Authors
+
+Authors are ranked by monthly comment count within each subreddit. Concentration is measured as the share of comments contributed by the top 1% of authors, rounded up.
+
+Communities must have at least 100 eligible authors in every analyzed month. User-profile communities and identified predominantly NSFW communities are excluded.
+
+The current analysis covers 14 months.
+
+| Month | Communities | Median share | Mean share |
+|---|---:|---:|---:|
+| 2023-06 | 17,630 | 14.15% | 14.98% |
+| 2023-07 | 17,630 | 14.46% | 15.32% |
+| 2023-08 | 17,630 | 14.66% | 15.48% |
+| 2023-09 | 17,630 | 14.65% | 15.45% |
+| 2023-10 | 17,630 | 14.66% | 15.43% |
+| 2023-11 | 17,630 | 14.43% | 15.23% |
+| 2023-12 | 17,630 | 14.52% | 15.30% |
+| 2024-01 | 17,630 | 14.93% | 15.65% |
+| 2024-02 | 17,630 | 14.80% | 15.52% |
+| 2024-03 | 17,630 | 14.92% | 15.70% |
+| 2024-04 | 17,630 | 14.73% | 15.50% |
+| 2024-05 | 17,630 | 14.70% | 15.51% |
+| 2024-06 | 17,630 | 14.74% | 15.52% |
+| 2024-07 | 17,630 | 14.91% | 15.68% |
+
+![Monthly concentration](figures/final-divya/q3_monthly_trend.png)
+
+
+## Changes in Concentration
+
+The full-period analysis included 374,315 eligible
+subreddit-month observations. The matched sample
+contained 17,630 communities and 246,820 observations.
+
+Median monthly concentration increased from 14.15%
+in June 2023 to 14.91% in July 2024, a difference
+of 0.76 percentage points.
+
+The median within-community change was +0.67
+percentage points, and 57.11% of matched communities
+experienced increased concentration.
+
+![Within-community concentration changes](figures/final-divya/q3_concentration_change.png)
+
+Large communities exhibited median concentration
+approximately 6.08 percentage points higher than
+small communities.
+
+These findings indicate a modest increase in
+concentration and substantial differences by
+community size. They do not establish that the
+blackout caused the observed changes.
+
+The matched-community requirement also favors
+communities that maintained sufficient participation
+throughout the observation period.
+
+## Concentration by community size
+
+| Community size | Communities | Median concentration |
+|---|---:|---:|
+| 100-999 | 10,187 | 12.88% |
+| 1,000-9,999 | 6,653 | 16.54% |
+| 10,000+ | 790 | 18.96% |
+
+![Concentration by community size](figures/final-divya/q3_community_size.png)
+
+The results show how participation is concentrated among a small proportion of active contributors.
+
+June collection delays and blackout-related disruptions limit causal interpretations of temporal changes. NSFW classification is based on available submission statistics rather than complete historical labels.

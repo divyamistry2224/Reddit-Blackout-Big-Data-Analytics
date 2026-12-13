@@ -1,0 +1,37 @@
+/tmp/claude-1000/s/225155062326/scratchpad/mdl/experiments.py:184: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  Q["hour"], Q["dow"] = local.dt.hour, local.dt.dayofweek
+[     5s] Q14: 52,849 comments; by month: {'2023-06': 4295, '2023-07': 4499, '2023-11': 5285, '2023-12': 4763, '2024-01': 4559, '2024-02': 5114, '2024-03': 5128, '2024-04': 4780, '2024-05': 4606, '2024-06': 4854, '2024-07': 4966}
+[    33s] Q14 controversial Nov 2023–Apr 2024 (notebook) | HGB (notebook) AP 0.0544
+[    37s] Q14 controversial Nov 2023–Apr 2024 (notebook) | HGB, slower + more trees AP 0.0592
+[    40s] Q14 controversial Nov 2023–Apr 2024 (notebook) | HGB, small + regularised AP 0.0569
+[    45s] Q14 controversial Nov 2023–Apr 2024 (notebook) | HGB, class-balanced AP 0.0553
+[    48s] Q14 controversial Nov 2023–Apr 2024 (notebook) | logistic regression AP 0.0516
+[    69s] Q14 curve controversial 0.25 AP 0.0515
+[    71s] Q14 curve controversial 0.5 AP 0.0548
+[    74s] Q14 curve controversial 0.75 AP 0.0594
+[    75s] Q14 curve controversial 1.0 AP 0.0569
+[   110s] Q14 controversial + Jun–Jul 2023 | HGB (notebook) AP 0.0544
+[   113s] Q14 controversial + Jun–Jul 2023 | HGB, small + regularised AP 0.0589
+[   139s] Q14 downvoted Nov 2023–Apr 2024 (notebook) | HGB (notebook) AP 0.0488
+[   142s] Q14 downvoted Nov 2023–Apr 2024 (notebook) | HGB, slower + more trees AP 0.0493
+[   145s] Q14 downvoted Nov 2023–Apr 2024 (notebook) | HGB, small + regularised AP 0.0513
+[   149s] Q14 downvoted Nov 2023–Apr 2024 (notebook) | HGB, class-balanced AP 0.0442
+[   152s] Q14 downvoted Nov 2023–Apr 2024 (notebook) | logistic regression AP 0.0475
+[   172s] Q14 curve downvoted 0.25 AP 0.0472
+[   174s] Q14 curve downvoted 0.5 AP 0.0513
+[   177s] Q14 curve downvoted 0.75 AP 0.0491
+[   177s] Q14 curve downvoted 1.0 AP 0.0513
+[   208s] Q14 downvoted + Jun–Jul 2023 | HGB (notebook) AP 0.0510
+[   211s] Q14 downvoted + Jun–Jul 2023 | HGB, small + regularised AP 0.0539
+[   237s] Q14 either Nov 2023–Apr 2024 (notebook) | HGB (notebook) AP 0.1073
+[   241s] Q14 either Nov 2023–Apr 2024 (notebook) | HGB, slower + more trees AP 0.1155
+[   244s] Q14 either Nov 2023–Apr 2024 (notebook) | HGB, small + regularised AP 0.1192
+[   248s] Q14 either Nov 2023–Apr 2024 (notebook) | HGB, class-balanced AP 0.1019
+[   250s] Q14 either Nov 2023–Apr 2024 (notebook) | logistic regression AP 0.0937
+[   272s] Q14 curve either 0.25 AP 0.1056
+[   274s] Q14 curve either 0.5 AP 0.1083
+[   276s] Q14 curve either 0.75 AP 0.1153
+[   277s] Q14 curve either 1.0 AP 0.1192
+[   308s] Q14 either + Jun–Jul 2023 | HGB (notebook) AP 0.1065
+[   311s] Q14 either + Jun–Jul 2023 | HGB, small + regularised AP 0.1169
+[   311s] done

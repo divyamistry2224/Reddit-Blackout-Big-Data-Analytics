@@ -1,0 +1,9 @@
+feature,present,posts,median_comments,high_engagement_pct
+has_question,False,60907,1.0,7.291444333163676
+has_question,True,19059,1.0,11.548349860958078
+has_number,False,56155,1.0,8.478318938651945
+has_number,True,23811,1.0,7.899710217966486
+has_exclamation,False,74894,1.0,8.354474323710845
+has_exclamation,True,5072,1.0,7.590694006309148
+emotional_title,False,65955,1.0,8.029717231445682
+emotional_title,True,14011,1.0,9.606737563343087

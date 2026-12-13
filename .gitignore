@@ -1,0 +1,8 @@
+.venv/
+data/
+eda_cache/
+nlp_ml_cache/
+*.parquet
+nlp_ml_cache/
+eda_cache/
+*.parquet

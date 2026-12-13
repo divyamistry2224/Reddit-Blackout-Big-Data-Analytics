@@ -1,0 +1,43 @@
+# Q9. Diffusion and Sentiment of AI-Related Discussions
+
+AI-related discussions were examined across technology,
+education, writing, art and career communities using
+three sampled months: June 2023, March 2024 and July 2024.
+
+The analysis identified AI-related comments using keyword
+matching and normalized their frequency per 1,000 eligible
+comments. VADER compound scores were used to evaluate
+sentiment within sampled AI-related discussions.
+
+![Normalized AI mention rates](figures/final-divya/q9_ai_mentions.png)
+
+| Category | June 2023 | March 2024 | July 2024 |
+|---|---:|---:|---:|
+| Technology | 49.317 | 37.546 | 33.707 |
+| Careers | 3.170 | 4.733 | 3.177 |
+| Education | 3.365 | 3.519 | 2.346 |
+| Art | 3.583 | 2.447 | 1.467 |
+| Writing | 3.102 | 1.894 | 2.287 |
+
+Technology communities consistently had the highest
+normalized AI mention rates. However, their rates
+declined by approximately 31.7% between June 2023
+and July 2024.
+
+Career communities experienced an intermediate increase
+in March 2024, while education, art and writing showed
+different temporal patterns. The sampled observations
+do not indicate uniform diffusion across categories.
+
+![AI-related comment sentiment](figures/final-divya/q9_ai_sentiment.png)
+
+Technology sentiment remained relatively stable.
+Education sentiment increased from 0.235 to 0.301,
+while career sentiment declined in March before
+recovering in July.
+
+The analysis is limited by selected communities,
+three sampled months, unequal sentiment sample sizes,
+keyword coverage and June collection anomalies.
+VADER measures general textual sentiment rather than
+specifically identifying attitudes toward AI.

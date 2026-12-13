@@ -1,0 +1,1022 @@
+---
+title: "Reddit Activity, June 2023–July 2024: Exploratory, NLP and Machine Learning Analysis"
+subtitle: "DATS 6450 Term Project · Group 8"
+author:
+  - Hala
+  - Divya
+  - Chinaza
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    number-sections: true
+    theme: cosmo
+    fig-align: center
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    css: eda-report.css
+---
+
+# Summary {.unnumbered}
+
+This report presents exploratory data analysis, natural language processing and machine learning of 14 months of Reddit comments and submissions (June 2023–July 2024), processed with Apache Spark from 369.6 GiB of comment data and 76.3 GiB of submission data stored as Parquet. This integrated draft contains six EDA questions and four additional NLP and machine learning analyses.
+
+| Question | Topic |
+|---|---|
+| Q1 | Engagement patterns by time of day, day of week, and subreddit category |
+| Q2 | Relationship between score and comment count; discussion-heavy subreddits |
+| Q3 | Concentration of commenting among the most active authors |
+| Q4 | Simultaneous activity spikes across communities as indicators of world events |
+| Q5 | Recovery of subreddits after the June 2023 blackout |
+| Q6 | Trends in removed and deleted content and their relationship to activity |
+
+: Research questions {#tbl-overview}
+
+**Key findings**
+
+- **Data collection timing changed during the study period, and this affects every question.** June 2023 items were archived approximately 72 days after posting, whereas items from August 2023 onward were archived almost immediately. As a result, scores, comment counts, and `[deleted]` flags have different meanings in different months (@sec-quality).
+- **Q1:** Subreddit category has a larger effect on engagement than posting time. Across categories, the share of posts that receive no comments ranges from 20% to 63%, and the median time to first comment ranges from 6 to 21 minutes. Day of week has little effect.
+- **Q2:** Score and comment count are moderately correlated (Spearman ρ = 0.44). A high comments-per-upvote ratio identifies debate subreddits, but it also captures trading and role-play subreddits, and it is not associated with the share of controversial comments.
+- **Q3:** Across 17,630 matched communities and 14 months, the median within-community concentration change was +0.67 percentage points. Concentration increased in 57.11% of communities. Large communities showed higher concentration than small communities.
+- **Q4:** The revised spike detector identified 22 candidate dates. NLP examined six dates and 84 community-date pairs, identifying 53 sampled title records associated with five shared discussion topics.
+- **Q5:** Of the active subreddits, 32% went dark on June 12, 2023, most for about three days. By August–September 2023, their activity had returned to the same level as subreddits that remained open.
+- **Q6:** The decline in deleted content is largely an artifact of the change in collection timing. Weeks with removal spikes show only small, short-lived declines in activity.
+
+@sec-questions presents the updated research questions and the EDA results that motivated each revision.
+
+
+**Additional NLP and machine learning findings**
+
+- **Q9:** AI-related mention rates declined in technology communities across the sampled months, without uniform diffusion into other categories.
+- **Q10:** Question-containing titles had a high-engagement rate of 11.55%, compared with 7.29% for other titles.
+- **Q15:** Six behavioral clusters were identified among 87,155 sampled authors.
+- **Q16:** The Random Forest achieved macro F1 of 0.4383, compared with 0.1972 for the majority-class baseline.
+
+**Central research narrative**
+
+What really changed on Reddit after the blackout,
+and what only appears to have changed because of
+archive collection practices?
+
+Q3, Q5 and Q6 form the core of this investigation.
+Q1, Q2 and Q4 provide supporting evidence. The
+additional NLP and machine learning analyses
+describe broader participation and engagement patterns.
+
+June 2023 is not a clean pre-blackout baseline.
+The findings should therefore not be interpreted
+as causal estimates of the blackout's impact.
+
+This integrated draft includes Divya's completed
+analyses alongside the existing team EDA sections.
+The other members' latest analyses remain to be integrated.
+
+# Data and Cleaning
+
+## Dataset
+
+| Table | Files | Size (Parquet) | Partitioning | Period |
+|---|---:|---:|---|---|
+| Comments | 3,680 | 369.6 GiB | `yyyy` / `mm` | June 2023–July 2024 |
+| Submissions | 575 | 76.3 GiB | `yyyy` / `mm` | June 2023–July 2024 |
+
+: Raw data stored in Amazon S3 {#tbl-dataset}
+
+| Month | Comments | Submissions | Subreddits with comments (approx.) | Comment authors (approx.) |
+|---|---:|---:|---:|---:|
+| 2023-06 | 224,927,264 | 35,872,460 | 406,058 | 11,866,978 |
+| 2023-07 | 242,601,555 | 43,216,129 | 447,188 | 11,879,528 |
+| 2023-08 | 259,387,826 | 46,191,304 | 364,498 | 12,689,352 |
+| 2023-09 | 257,407,026 | 42,870,661 | 345,733 | 12,162,010 |
+
+: Row counts for June–September 2023 (984 million comments and 168 million submissions in total) {#tbl-rows}
+
+![Rows per month, June–September 2023](figures/report/overview_rows_per_month.png){#fig-rows width="85%"}
+
+## Cleaning Rules
+
+The following cleaning rules provide a common foundation. Question-specific exceptions are documented in the corresponding methods; Q15 retains suspected bot accounts for behavioral clustering.
+
+| Rule | Definition | Rationale |
+|---|---|---|
+| Bots | Author name matches `(?i)(bot\|b0t)$` or is `AutoModerator` | Bot replies do not represent human engagement (see Q1). |
+| Moderator posts | `distinguished` is set or `stickied` is true | Pinned rules and announcements are not organic posts. |
+| Deleted authors | Author is `[deleted]` | The content cannot be attributed to a user (Q3). |
+| Removed or deleted text | Body or self-text is `[removed]` or `[deleted]` | Excluded from engagement metrics; counted in Q6. |
+| Text normalization | HTML entities decoded; Markdown links and URLs removed; whitespace collapsed | Prepares text for later analysis. |
+
+: Cleaning rules {#tbl-cleaning}
+
+## Data-Quality Findings {#sec-quality}
+
+The archive collected June 2023 items approximately **72 days after posting**. Beginning in **August 2023**, items were collected **at the time of posting**. This change is visible in several independent measures.
+
+| Month | Median collection delay (days) | 90th percentile delay (days) | Deleted comments | Score–comments Spearman ρ | Posts with score ≥ 100 |
+|---|---:|---:|---:|---:|---:|
+| 2023-06 | 71.9 | 79.9 | 3.33% | 0.53 | 6.7% |
+| 2023-07 | 0.0 | 12.0 | 1.27% | 0.40 | 1.4% |
+| 2023-08 | 0.0 | 0.0 | 0.62% | 0.03 | 0.0% |
+| 2023-09 | 0.0 | 0.0 | 0.57% | 0.02 | 0.0% |
+| 2023-10 | — | — | — | 0.10 | 0.2% |
+| 2023-11 to 2024-07 | — | — | — | 0.42–0.51 | 4.0–5.1% |
+
+: Collection timing and its effect on deletion rates and scores {#tbl-collection}
+
+These findings have three implications for the analysis:
+
+- **Scores and comment counts for August–October 2023 reflect values at the time of posting**, not subsequent engagement. Q1 and Q2 therefore use only data from November 2023 onward.
+- **The decline in `[deleted]` rates reflects the shorter time authors had to delete content before collection**, not a change in user behavior (Q6). For the same reason, June 2023 contains more `[deleted]` authors than later months, which may affect author-based metrics such as concentration in Q3.
+- **June 2023 includes the API-protest blackout, which began on June 12**, so it is not representative for any of the questions.
+
+# Q1. Engagement Patterns by Time and Category
+
+This analysis covers 30 subreddits in five categories (six per category), using posts from November 2023–February 2024 and June–July 2024. The cleaned sample contains **2,049,132 posts**, of which 1,983,057 have a complete three-day comment window.
+
+| Category | Subreddits |
+|---|---|
+| News | news, worldnews, politics, europe, technology, nottheonion |
+| Hobbies | DIY, Cooking, books, travel, golf, motorcycles |
+| Gaming | gaming, pcmasterrace, leagueoflegends, BaldursGate3, Eldenring, Minecraft |
+| Support | relationship_advice, Advice, personalfinance, relationships, dating_advice, stopdrinking |
+| Memes | memes, Funnymemes, meirl, shitposting, PeterExplainsTheJoke, 196 |
+
+: Subreddits by category {#tbl-q1-cats}
+
+| Category | Posts | Posts per hour | Comments per post (mean) | Comments per post (median) | Posts with no comments (%) | Median minutes to first comment | 90th percentile minutes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| News | 277,572 | 63.6 | **45.0** | 0 | **63.4** | **6.4** | 78.5 |
+| Hobbies | 219,328 | 50.2 | 22.4 | 4 | 23.2 | 13.2 | 129.5 |
+| Gaming | 673,096 | **154.1** | 18.3 | 2 | 29.2 | 9.2 | 94.6 |
+| Support | 539,860 | 123.6 | 12.0 | 3 | **19.8** | 10.5 | **60.9** |
+| Memes | 339,276 | 77.7 | 17.7 | 1 | 49.5 | **20.9** | 294.0 |
+
+: Engagement by category, excluding bots and moderator posts {#tbl-q1-summary}
+
+- **News engagement is highly skewed.** News has the highest mean number of comments per post (45), but the median news post receives none, and 63% receive no reply.
+- **Support subreddits are the most reliable source of replies.** Only 20% of support posts go unanswered, and 90% of answered posts receive their first reply within an hour.
+- **Meme posts receive the slowest responses.** The median time to first comment is 21 minutes (about five hours at the 90th percentile), and half of meme posts receive no comments.
+
+![Posting volume, comments per post, and time to first comment by hour of day and day of week (US Eastern time)](figures/report/q1_engagement_by_time.png){#fig-q1-time}
+
+All categories follow a **common daily cycle** (@fig-q1-time): activity is lowest between 3:00 and 5:00 a.m. Eastern and highest between noon and 3:00 p.m. Posting time matters most for news: posts made between 7:00 and 10:00 a.m. average 55–59 comments, roughly twice as many as posts made after midnight. Day-of-week effects are small; weekend news posts are fewer in number but receive slightly more comments each.
+
+| Category | Comments per post (bots included) | Comments per post (bots excluded) | Median minutes to first comment (bots included) | Median minutes to first comment (bots excluded) |
+|---|---:|---:|---:|---:|
+| News | 51.0 | 45.0 | 0.38 | 6.43 |
+| Hobbies | 22.9 | 22.4 | 10.93 | 13.22 |
+| Gaming | 18.9 | 18.3 | 4.70 | 9.17 |
+| Support | 13.4 | 12.0 | 1.67 | 10.47 |
+| Memes | 19.8 | 17.7 | 0.10 | 20.90 |
+
+: Effect of the bot filter {#tbl-q1-bots}
+
+**Filtering bots is essential when measuring time to first comment.** When bots are included, the median meme post receives its first comment within six seconds; this reflects AutoModerator posting subreddit rules rather than a human response. Comment counts are only slightly affected.
+
+**Seasonal differences.** The ranking of categories is the same in summer and winter. The largest shifts are tied to specific events: r/Eldenring posted five times as often in summer, around the release of the *Shadow of the Erdtree* expansion (June 21, 2024), while r/BaldursGate3 fell to one-third of its winter level as interest after the game's launch declined.
+
+# Q2. Score, Comment Count, and Discussion-Heavy Subreddits
+
+This analysis pools data from **November 2023–July 2024** (see @tbl-collection): 314 million cleaned posts in 1.26 million subreddits. A deterministic 0.5% sample (1.57 million posts) is used for post-level plots.
+
+![Score versus number of comments (0.5% sample), with the median comment count per score bin](figures/report/q2_score_vs_comments.png){#fig-q2-scatter width="75%"}
+
+| Group | Posts | Spearman ρ | Pearson r (log–log) |
+|---|---:|---:|---:|
+| All subreddits (0.5% sample) | 1,570,168 | 0.44 | 0.56 |
+| News | 68,959 | **0.68** | 0.85 |
+| Memes | 84,945 | **0.66** | 0.78 |
+| Hobbies | 54,984 | 0.30 | 0.59 |
+| Support | 134,376 | 0.23 | 0.53 |
+| Gaming | 168,343 | 0.19 | 0.58 |
+
+: Correlation between score and comment count by group {#tbl-q2-corr}
+
+In news and meme subreddits, posts that receive upvotes also tend to receive comments. In gaming, support, and hobby subreddits, the relationship is weak: posts are often discussed without being upvoted, as with a help request that receives many replies but few votes.
+
+| Subreddit | Posts | Comments per upvote | Posts with more comments than score (%) | Type |
+|---|---:|---:|---:|---|
+| pkmntcgtrades | 13,112 | 18.19 | 79.0 | Trading |
+| AskAChristian | 5,752 | 13.95 | 91.0 | Debate / Q&A |
+| OhioMarijuanaDeals | 4,389 | 12.29 | 92.9 | Trading |
+| AskConservatives | 7,294 | 10.70 | 81.8 | Debate / Q&A |
+| GachaClubPOV | 3,231 | 9.93 | 72.3 | Role-play |
+| friendsafari | 4,673 | 9.13 | 82.7 | Trading |
+| OriginalCharacter_RP | 22,061 | 9.12 | 80.5 | Role-play |
+| Discussion | 7,178 | 7.40 | 78.0 | Debate / Q&A |
+| PurplePillDebate | 6,168 | 7.14 | 87.2 | Debate / Q&A |
+| AskALiberal | 6,119 | 7.12 | 84.5 | Debate / Q&A |
+| DebateReligion | 3,756 | 6.31 | 78.6 | Debate / Q&A |
+
+: Selected subreddits with the highest comments-per-upvote ratios (SFW subreddits with at least 3,150 posts; Reddit-wide ratio: 0.19) {#tbl-q2-ratio}
+
+![Top 20 subreddits by comments per upvote](figures/report/q2_top_comment_upvote_ratio.png){#fig-q2-ratio width="70%"}
+
+![Comments per upvote versus share of controversial comments in the 30 target subreddits](figures/report/q2_ratio_vs_controversial.png){#fig-q2-contro width="80%"}
+
+**A high comments-per-upvote ratio does not by itself indicate debate.** Across the 30 target subreddits, the ratio is essentially unrelated to the share of controversial comments (Spearman ρ = −0.11). Support subreddits have the highest ratios but few controversial comments (0.2–4%), whereas news subreddits have low ratios but the highest levels of disagreement (9–10% of comments flagged in r/news, r/worldnews, and r/europe).
+
+# Q3. Concentration of Commenting Among the Top 1% of Authors
+
+Authors are ranked by monthly comment count within each subreddit. Concentration is measured as the share of comments contributed by the top 1% of authors, rounded up.
+
+Communities must have at least 100 eligible authors in every analyzed month. User-profile communities and identified predominantly NSFW communities are excluded.
+
+The current analysis covers 14 months.
+
+| Month | Communities | Median share | Mean share |
+|---|---:|---:|---:|
+| 2023-06 | 17,630 | 14.15% | 14.98% |
+| 2023-07 | 17,630 | 14.46% | 15.32% |
+| 2023-08 | 17,630 | 14.66% | 15.48% |
+| 2023-09 | 17,630 | 14.65% | 15.45% |
+| 2023-10 | 17,630 | 14.66% | 15.43% |
+| 2023-11 | 17,630 | 14.43% | 15.23% |
+| 2023-12 | 17,630 | 14.52% | 15.30% |
+| 2024-01 | 17,630 | 14.93% | 15.65% |
+| 2024-02 | 17,630 | 14.80% | 15.52% |
+| 2024-03 | 17,630 | 14.92% | 15.70% |
+| 2024-04 | 17,630 | 14.73% | 15.50% |
+| 2024-05 | 17,630 | 14.70% | 15.51% |
+| 2024-06 | 17,630 | 14.74% | 15.52% |
+| 2024-07 | 17,630 | 14.91% | 15.68% |
+
+![Monthly concentration](figures/final-divya/q3_monthly_trend.png)
+
+
+## Changes in Concentration
+
+The full-period analysis included 374,315 eligible
+subreddit-month observations. The matched sample
+contained 17,630 communities and 246,820 observations.
+
+Median monthly concentration increased from 14.15%
+in June 2023 to 14.91% in July 2024, a difference
+of 0.76 percentage points.
+
+The median within-community change was +0.67
+percentage points, and 57.11% of matched communities
+experienced increased concentration.
+
+![Within-community concentration changes](figures/final-divya/q3_concentration_change.png)
+
+Large communities exhibited median concentration
+approximately 6.08 percentage points higher than
+small communities.
+
+These findings indicate a modest increase in
+concentration and substantial differences by
+community size. They do not establish that the
+blackout caused the observed changes.
+
+The matched-community requirement also favors
+communities that maintained sufficient participation
+throughout the observation period.
+
+## Concentration by community size
+
+| Community size | Communities | Median concentration |
+|---|---:|---:|
+| 100-999 | 10,187 | 12.88% |
+| 1,000-9,999 | 6,653 | 16.54% |
+| 10,000+ | 790 | 18.96% |
+
+![Concentration by community size](figures/final-divya/q3_community_size.png)
+
+The results show how participation is concentrated among a small proportion of active contributors.
+
+June collection delays and blackout-related disruptions limit causal interpretations of temporal changes. NSFW classification is based on available submission statistics rather than complete historical labels.
+
+# Q4: Cross-Subreddit Activity Spikes
+
+## Research Question
+
+Which dates exhibit unusually high activity across
+multiple Reddit communities, and do these increases
+reflect shared external events?
+
+## Methodology
+
+Daily comment and submission counts were aggregated
+from June 2023 through July 2024.
+
+The 500 most active communities were selected using
+the complete observation period. Missing community-day
+observations were represented as zero activity.
+
+A trailing 28-day baseline was calculated using only
+previous observations. Event detection began on
+August 1, 2023, preventing the June blackout period
+from directly entering the rolling detection baseline.
+
+A community-day was eligible for spike detection when:
+
+- Baseline mean activity was at least 20.
+- Baseline standard deviation was greater than zero.
+- Daily activity was at least 100.
+- Daily activity was at least twice its baseline mean.
+- The activity z-score exceeded 3.
+
+Candidate dates required at least three spiking
+communities and a spiking-community count at or above
+the empirical 95th percentile.
+
+## Results
+
+The analysis identified 22 candidate dates.
+
+The two strongest dates were August 31, 2023 and
+July 14, 2024, each with 18 simultaneously spiking
+communities.
+
+| Date | Spiking communities | Eligible communities | Share |
+|---|---:|---:|---:|
+| 2023-08-31 | 18 | 495 | 3.64% |
+| 2024-07-14 | 18 | 496 | 3.63% |
+| 2023-08-04 | 12 | 493 | 2.43% |
+| 2023-08-06 | 12 | 494 | 2.43% |
+| 2023-08-11 | 12 | 495 | 2.42% |
+| 2023-09-06 | 12 | 495 | 2.42% |
+
+The highest-ranked five dates were selected for NLP
+analysis, including all dates tied at the selection
+boundary. This produced six dates and 84 unique
+community-date pairs.
+
+![Daily cross-subreddit activity spikes](figures/final-divya/q4_cross_subreddit_spikes.png)
+
+![Highest-ranked activity spike dates](figures/final-divya/q4_top_spike_dates.png)
+
+## NLP Event Verification
+
+Submission titles were extracted from the relevant
+monthly S3 partitions using exact date and subreddit
+matching.
+
+Up to 500 titles per community-date pair were
+deterministically sampled for keyword extraction.
+
+TF-IDF was applied to unigrams and bigrams after
+tokenization and stopword removal.
+
+The analysis produced:
+
+- 84 community-date title-count records.
+- 829 ranked keyword records.
+- 840 representative title records.
+
+Five shared discussion topics were identified through
+keyword extraction and representative title inspection.
+
+| Date | Shared topic | Matching titles | Communities |
+|---|---|---:|---:|
+| 2023-08-04 | Pokemon GO Cresselia raids | 11 | 2 |
+| 2023-08-06 | WWE SummerSlam | 7 | 2 |
+| 2023-08-11 | Moises Caicedo transfer negotiations | 12 | 3 |
+| 2023-08-31 | Starfield release and early access | 6 | 2 |
+| 2024-07-14 | Pokemon GO Fest Necrozma raids | 17 | 2 |
+
+A total of 53 sampled title records matched the
+selected event-identification rules.
+
+Starfield evidence includes both explicit game mentions
+and contextual release-related language. Matching
+title counts are descriptive and may include duplicate
+or closely related discussions.
+
+Numeric friend codes were removed from the selected
+published title evidence.
+
+## Other Candidate Topics
+
+The July 14, 2024 keywords also indicated substantial
+political-news discussion across political, news and
+general-interest communities.
+
+This topic was identified through TF-IDF keywords but
+was not included in the 53 manually selected title
+evidence records.
+
+September 6, 2023 displayed several unrelated topics,
+including sports, entertainment, finance and everyday
+discussion. No single shared event was established
+from the inspected evidence.
+
+## Interpretation
+
+The results demonstrate that simultaneous activity
+spikes can reflect shared external discussions,
+community-specific events or unrelated increases
+occurring on the same date.
+
+Even on the strongest candidate dates, fewer than
+4% of eligible communities experienced detected spikes.
+
+Therefore, the observed increases are better interpreted
+as localized activity bursts rather than evidence of
+a platform-wide behavioral shift.
+
+## Limitations
+
+The analysis is restricted to the 500 most active
+communities and uses a fixed rolling-baseline detector.
+
+Title sampling, TF-IDF keywords and manual event
+identification provide descriptive evidence rather than
+a comprehensive measurement of event-related activity.
+
+The presence of related discussions does not establish
+that the corresponding event caused the observed spike.
+
+The findings also cannot establish whether these activity
+patterns were caused by the June 2023 blackout.
+
+
+## External Event References
+
+- [Pokemon GO: Cresselia raid dates](https://www.pokemon.com/us/features/cresselia-pokemon-go-raid-battle-tips)
+- [WWE: SummerSlam 2023 results](https://www.wwe.com/shows/summerslam/article/full-summerslam-2023-results)
+- [Sky Sports: Caicedo transfer negotiations](https://www.skysports.com/transfer/news/12691/12937675/moises-caicedo-liverpool-agree-british-record-110m-fee-with-brighton-to-sign-midfielder)
+- [Bethesda: Starfield launch details](https://bethesda.net/en-US/news/starfield-launch-details-pc-specs-and-more)
+- [Pokemon GO Fest 2024 event details](https://pokemongo.com/news/go-fest-2024-ultra-unlock-challenges)
+
+These references establish event timing, not causal
+relationships between events and Reddit activity.
+
+# Q5. Recovery After the June 2023 Blackout
+
+A subreddit is a **candidate** if it averaged at least 100 comments per day from June 1 to June 11, 2023. A candidate **went dark** if its average for June 12–13 fell below 10% of that baseline. **Days dark** is the number of days until comments returned to at least 50% of baseline. The **stable level** is the median weekly activity index over the final eight weeks analyzed (August–September 2023).
+
+| Measure | Value |
+|---|---:|
+| Candidate subreddits (≥ 100 comments per day) | 9,339 |
+| Subreddits that went dark | 3,028 (32.4%) |
+| Median days dark | 3 |
+| Dark for two days or fewer (the planned protest) | 37.9% |
+| Dark for more than 14 days | 7.5% |
+| Still below 50% of baseline on August 31, 2023 | 68 |
+
+: Subreddits that went dark and the duration of the blackout {#tbl-q5-dark}
+
+![Days until subreddits that went dark returned to 50% of baseline](figures/report/q5_days_dark.png){#fig-q5-days width="80%"}
+
+![Weekly activity relative to the pre-blackout baseline for subreddits that went dark and those that stayed open](figures/report/q5_recovery_curves.png){#fig-q5-curves}
+
+| Group | Subreddits | Median stable level | Settled below 80% of baseline (%) | Median weeks to stability | Never stable (%) |
+|---|---:|---:|---:|---:|---:|
+| Stayed open | 6,311 | 1.01 | 29.2 | 4 | 28.3 |
+| Went dark | 3,028 | 0.98 | 29.6 | 5 | 27.2 |
+
+: Long-run outcomes by group {#tbl-q5-comp}
+
+![Stable level relative to the pre-blackout baseline](figures/report/q5_stable_level.png){#fig-q5-stable width="55%"}
+
+| Subreddit | Baseline comments per day | Days dark | Stable level | Weeks to stability |
+|---|---:|---:|---:|---:|
+| facepalm | 65,766 | 5 | 0.48 | 8 |
+| teenagers | 39,451 | 2 | 0.91 | 0 |
+| nba | 31,381 | 5 | 0.45 | 7 |
+| antiwork | 18,384 | 5 | 0.58 | Never |
+| interestingasfuck | 17,546 | 7 | 0.10 | 8 |
+| damnthatsinteresting | 17,311 | 3 | 0.88 | 3 |
+| askmen | 12,704 | 15 | 0.96 | 2 |
+| pics | 12,700 | 5 | 0.68 | Never |
+| cryptocurrency | 12,023 | 2 | 1.68 | 8 |
+| gaming | 10,346 | 2 | 1.80 | Never |
+
+: Largest subreddits that went dark {#tbl-q5-top}
+
+- **Most subreddits that went dark returned quickly.** The median subreddit was dark for three days. During the blackout week, activity in the median dark subreddit fell to about half of its baseline, while activity in subreddits that stayed open increased.
+- **By August–September 2023, the two groups had converged** (0.98 and 1.01 of baseline, respectively). Subreddits that went dark took about one week longer to stabilize.
+- **Recovery among large subreddits was uneven.** r/facepalm, r/nba, and r/interestingasfuck settled well below their baselines, while r/gaming and r/cryptocurrency settled well above theirs.
+- **Approximately 28% of both groups never met the stability criterion** (four consecutive weeks within ±20% of the stable level), which suggests that the criterion is too strict for noisy weekly data.
+
+# Q6. Removed and Deleted Content
+
+`[removed]` indicates that a moderator or Reddit removed the item; `[deleted]` indicates that the author deleted it. Both are visible only if the action occurred **before the archive collected the item**.
+
+| Month | Comments | Comments removed (%) | Comments deleted (%) | Submissions | Submissions removed (%) | Submissions deleted (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| 2023-06 | 224,786,663 | 5.09 | 3.33 | 35,881,465 | 13.26 | 16.22 |
+| 2023-07 | 242,777,540 | 4.14 | 1.27 | 43,254,016 | 8.00 | 4.13 |
+| 2023-08 | 259,454,878 | 4.00 | 0.62 | 46,193,904 | 6.02 | 0.28 |
+| 2023-09 | 249,251,599 | 3.69 | 0.57 | 41,469,666 | 6.30 | 0.24 |
+
+: Removal and deletion rates by month {#tbl-q6-rates}
+
+::: {layout-ncol="2"}
+![Comments (7-day rolling rate)](figures/report/q6_removal_rates_daily.png){#fig-q6-daily}
+
+![Submissions by month](figures/report/q6_submission_removal_monthly.png){#fig-q6-monthly}
+:::
+
+**The share of deleted content drops in mid-July 2023, when the collection delay falls to zero** (see @tbl-collection). This decline is an artifact of the collection process rather than a change in behavior. Removal rates also decline, but much less sharply.
+
+For 9,764 subreddits averaging at least 100 comments per day, a **removal spike** is defined as a week in which the removal rate is at least twice its trailing eight-week mean and at least 5 percentage points higher.
+
+| Week type | Subreddit-weeks | Median activity change (same week) | Median activity change (following week) | Weeks followed by a decline of more than 20% (%) |
+|---|---:|---:|---:|---:|
+| No spike | 66,821 | +0.17% | +0.10% | 15.3 |
+| Removal spike | 559 | −2.81% | −1.35% | 20.8 |
+
+: Activity around removal spikes {#tbl-q6-spikes}
+
+![Median change in activity by decile of change in removal rate](figures/report/q6_removal_vs_activity.png){#fig-q6-deciles width="85%"}
+
+Activity declines slightly in weeks with removal spikes, but the overall relationship is weak (Spearman ρ = 0.013 between the change in removal rate and the change in activity the following week).
+
+# Updated Research Questions {#sec-questions}
+
+@tbl-questions lists each original question alongside its revised version and the EDA findings that motivated the change.
+
+| # | Original question | Updated question | Rationale |
+|---|---|---|---|
+| **Q1** | How do engagement patterns (posts per hour, comments per post, and time to first comment) vary by time of day, day of week, and subreddit category? | **How do reply rate, comments per post, and human time to first comment (excluding bots and AutoModerator) differ across subreddit categories, and to what extent does posting hour (US Eastern time) change those differences within each category?** | Differences between categories (20% vs. 63% of posts unanswered; 6 vs. 21 minutes to first comment) are much larger than timing effects, and day of week has little effect. Without the bot filter, time to first comment reflects AutoModerator settings rather than human responses (@tbl-q1-bots). The analysis is restricted to November 2023–July 2024. |
+| **Q2** | How does a post's score relate to its number of comments, and which subreddits generate the most discussion relative to upvotes? | **For November 2023–July 2024, how does the relationship between score and comment count differ by category, and, after excluding trading, role-play, and comment-game subreddits, are communities with many comments per upvote also those with the most controversial comments?** | Scores for August–October 2023 were captured at posting time and are unusable (@tbl-collection). The comments-per-upvote ratio also identifies trading and role-play subreddits (@tbl-q2-ratio), and it is unrelated to controversiality in the target subreddits (Spearman ρ = −0.11). |
+| **Q3** | What share of comments comes from the top 1% of authors in each subreddit, and how does this change monthly from June 2023 through July 2024? | **Across all 14 months, how concentrated is commenting among the top 1% of authors in established communities (at least 100 authors in every month, excluding `u_*` profile pages and NSFW communities), and does concentration change after the blackout or differ by community size?** | Only June and July 2023 have been analyzed. The median change is small (+0.27 pp), and the extreme changes occur in very small, NSFW, and profile communities. Because of the 72-day collection delay, June 2023 excludes more `[deleted]` authors, so the analysis must test for a collection artifact. |
+| **Q4** | Can unusual simultaneous increases in community activity identify candidate world events? | **Using baselines that exclude the blackout weeks, and requiring spikes to cluster within topically related communities (e.g., sports, a single game, or news), do the dates with the most simultaneous spikes correspond to identifiable real-world events, as confirmed by post titles from those days?** | The current thresholds flag 29 of 33 days. Communities that spike on the same day are mostly unrelated, and the baselines include the blackout period. Topical clusters, such as r/tennis on the day of the Wimbledon final and the Pokémon GO subreddits, are the most promising signal. August 2023–July 2024 provides a cleaner analysis window. |
+| **Q5** | How did daily activity in subreddits that went dark in June 2023 recover, and how long did each community take to reach a stable level? | **Did the length of a subreddit's blackout (the planned 48 hours or longer) predict its activity level through July 2024, relative to similar-sized subreddits that stayed open?** | Subreddits that went dark and those that stayed open converged by August–September 2023 (0.98 vs. 1.01 of baseline). Blackout length varied widely (median of 3 days; 7.5% exceeded two weeks), and large subreddits recovered unevenly, making blackout length the more informative variable. About 28% of both groups never met the stability criterion, so the criterion should be relaxed and the observation window extended. |
+| **Q6** | How have rates of `[removed]` and `[deleted]` content changed over time, and do spikes in removals coincide with declines in community activity? | **Since collection became near-instant (August 2023 onward), how do removal rates, which now mainly capture immediate and automated removals, vary across subreddits and over time, and are removal spikes followed by sustained declines in activity?** | The decline in deletions (from 3.33% to 0.62%) coincides with the change in collection delay, so deletion trends cannot be interpreted as behavioral change. Removal spikes are associated with only small, short-lived declines in activity (−2.8% vs. +0.2%), so the next step is to test whether any effect persists beyond one week. |
+
+: Original and updated research questions {#tbl-questions}
+
+
+# Q9. Diffusion and Sentiment of AI-Related Discussions
+
+AI-related discussions were examined across technology,
+education, writing, art and career communities using
+three sampled months: June 2023, March 2024 and July 2024.
+
+The analysis identified AI-related comments using keyword
+matching and normalized their frequency per 1,000 eligible
+comments. VADER compound scores were used to evaluate
+sentiment within sampled AI-related discussions.
+
+![Normalized AI mention rates](figures/final-divya/q9_ai_mentions.png)
+
+| Category | June 2023 | March 2024 | July 2024 |
+|---|---:|---:|---:|
+| Technology | 49.317 | 37.546 | 33.707 |
+| Careers | 3.170 | 4.733 | 3.177 |
+| Education | 3.365 | 3.519 | 2.346 |
+| Art | 3.583 | 2.447 | 1.467 |
+| Writing | 3.102 | 1.894 | 2.287 |
+
+Technology communities consistently had the highest
+normalized AI mention rates. However, their rates
+declined by approximately 31.7% between June 2023
+and July 2024.
+
+Career communities experienced an intermediate increase
+in March 2024, while education, art and writing showed
+different temporal patterns. The sampled observations
+do not indicate uniform diffusion across categories.
+
+![AI-related comment sentiment](figures/final-divya/q9_ai_sentiment.png)
+
+Technology sentiment remained relatively stable.
+Education sentiment increased from 0.235 to 0.301,
+while career sentiment declined in March before
+recovering in July.
+
+The analysis is limited by selected communities,
+three sampled months, unequal sentiment sample sizes,
+keyword coverage and June collection anomalies.
+VADER measures general textual sentiment rather than
+specifically identifying attitudes toward AI.
+
+# Q10. Linguistic Features and Post Engagement
+
+This analysis examines the relationship between submission
+titles and engagement using 79,966 sampled posts from November
+2023, March 2024 and July 2024.
+
+The linguistic features include question marks, numbers,
+exclamation marks, emotional language and title length.
+Engagement is evaluated relative to submissions within the
+same subreddit and month.
+
+Titles containing question marks had a high-engagement rate
+of 11.55%, compared with 7.29% for titles without question
+marks, a difference of 4.26 percentage points.
+
+![Title features and engagement](figures/final-divya/q10_title_features.png)
+
+Title length had a Spearman correlation of 0.045
+(p = 3.48e-37), indicating a statistically significant
+but practically weak relationship with engagement.
+
+![Title length and engagement](figures/final-divya/q10_title_length.png)
+
+These findings suggest that linguistic characteristics are
+associated with engagement, although community context,
+subject matter and posting conditions may also contribute.
+The analysis does not establish causation.
+
+# Q15. User Behavioral Archetypes
+
+K-Means clustering was applied to 87,155 sampled Reddit
+authors observed in March 2024.
+
+Six behavioral features were used: comment count,
+submission count, active days, distinct communities,
+submission share and activity per active day.
+
+Models with three to six clusters were evaluated.
+The six-cluster model achieved the highest tested
+silhouette score of 0.4593.
+
+![Cluster selection](figures/final-divya/q15_cluster_selection.png)
+
+| Behavioral archetype | Authors | Share |
+|---|---:|---:|
+| Regular commenters | 16,677 | 19.13% |
+| Occasional commenters | 33,861 | 38.85% |
+| Cross-community power contributors | 7,611 | 8.73% |
+| Submission-focused contributors | 3,883 | 4.46% |
+| Occasional submitters | 17,925 | 20.57% |
+| Mixed casual contributors | 7,198 | 8.26% |
+
+![Behavioral archetype distribution](figures/final-divya/q15_cluster_distribution.png)
+
+Occasional commenters form the largest cluster.
+Cross-community power contributors represent 8.73%
+of the sample but have median activity of 69 comments,
+20 active days and participation in 17 communities.
+
+![PCA visualization of user clusters](figures/final-divya/q15_user_clusters.png)
+
+These results demonstrate heterogeneity in observed
+participation patterns. However, inactive lurkers cannot
+be identified from activity records, and clustering alone
+cannot establish bot identity or lifetime user behavior.
+
+# Q16: Predicting Community Health
+
+## Research Question
+
+Can recent subreddit activity and participation patterns
+predict whether a community will grow, decline or remain
+stable over the following three months?
+
+## Methodology
+
+The analysis uses monthly subreddit aggregates covering
+June 2023 through July 2024.
+
+Six predictors were constructed:
+
+- Total comments
+- Number of active authors
+- Top 1% author concentration
+- Monthly comment growth
+- Monthly author growth
+- Comments per author
+
+Future community activity was defined using average
+monthly comment volume over the following three months.
+
+Communities were classified as:
+
+- Growing: activity increases by more than 10%.
+- Declining: activity decreases by more than 10%.
+- Stable: activity changes within 10%.
+
+A Random Forest classifier with 150 trees, maximum depth
+of 10, minimum leaf size of 20 and balanced class weights
+was compared against a majority-class baseline.
+
+Chronological splitting was used to prevent future
+information from entering the training data. Training
+label windows were separated from the held-out forecast
+period.
+
+## Results
+
+The complete dataset contained 63,792 candidate
+communities, with 213,492 training observations and
+34,866 testing observations.
+
+April 2024 was the held-out forecast month, with future
+activity measured from May through July 2024.
+
+| Metric | Result |
+|---|---:|
+| Months covered | 14 |
+| Candidate communities | 63,792 |
+| Training observations | 213,492 |
+| Testing observations | 34,866 |
+| Baseline macro F1 | 0.1972 |
+| Random Forest macro F1 | 0.4383 |
+| Balanced accuracy | 0.4464 |
+| Overall accuracy (rounded) | 44% |
+
+The Random Forest achieved approximately 122.3%
+higher macro F1 than the majority-class baseline.
+
+This indicates improved performance across the three
+classes, rather than necessarily improved overall
+classification accuracy.
+
+## Classification Performance
+
+| Class | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| Declining | 0.49 | 0.37 | 0.42 | 11,880 |
+| Growing | 0.51 | 0.48 | 0.49 | 14,646 |
+| Stable | 0.34 | 0.49 | 0.40 | 8,340 |
+
+Growing communities achieved the highest F1 score.
+Stable communities had the lowest precision, while
+declining communities had the lowest recall.
+
+The results suggest that recent activity provides useful
+predictive information, although classification performance
+remains modest.
+
+## Feature Importance
+
+| Feature | Importance |
+|---|---:|
+| Comment growth | 26.42% |
+| Total comments | 19.54% |
+| Author growth | 17.18% |
+| Comments per author | 13.87% |
+| Active authors | 12.27% |
+| Top 1% concentration | 10.72% |
+
+Comment growth and total comments together account for
+45.96% of the model's impurity-based feature importance.
+
+Recent activity trends and comment volume were particularly
+informative to the fitted model. Feature importance does
+not establish causal relationships.
+
+![Random Forest feature importance](figures/final-divya/q16_feature_importance.png)
+
+![Held-out test month confusion matrix](figures/final-divya/q16_confusion_matrix.png)
+
+## Limitations
+
+Although the complete fourteen-month archive was used,
+the model was evaluated on only one held-out forecast
+month.
+
+Reply depth was not included. Future comment volume is
+a proxy for community health rather than a comprehensive
+measure of community quality, retention or sustainability.
+
+The results therefore demonstrate limited predictive
+potential rather than a production-ready forecasting
+system.
+
+# Discussion: Behavioral Change and Measurement Effects
+
+The June 2023 blackout created both a disruption
+in community activity and a challenge for interpreting
+the Reddit archive.
+
+The collection timing changed substantially during
+the observation period. Consequently, changes in
+recorded engagement, scores and deletion rates
+cannot automatically be interpreted as changes in
+user behavior.
+
+## Author Concentration
+
+Q3 examines whether participation became more
+concentrated among a small proportion of authors.
+
+The matched-community design reduces changes in
+community composition across months. Comparing
+communities by size also reveals structural
+differences in participation.
+
+Across 17,630 matched communities, the median
+within-community concentration change was +0.67
+percentage points, with 57.11% of communities
+experiencing increased concentration.
+
+Large communities exhibited higher median
+concentration than smaller communities.
+
+However, June is not a clean pre-blackout baseline.
+Observed concentration changes therefore cannot
+be attributed causally to the blackout.
+
+## External Events and Activity Spikes
+
+Q4 provides an alternative explanation for abrupt
+changes in community activity.
+
+Post-title analysis identifies shared discussions
+related to sports transfers, gaming announcements
+and entertainment events.
+
+The complete analysis identified 22 candidate dates.
+NLP verification examined six dates covering 84
+community-date pairs and identified 53 sampled
+title records matching five selected discussion topics.
+
+This demonstrates why temporal coincidence alone
+is insufficient when interpreting activity changes.
+
+## Community Health
+
+Q16 extends descriptive analysis into forecasting
+future community activity.
+
+Recent comment growth and total comment volume
+provide useful predictive signals. However, modest
+classification performance suggests that activity
+features alone cannot fully explain future
+community behavior.
+
+## Supplementary Analyses
+
+Q9, Q10 and Q15 examine AI-related discussion,
+linguistic engagement patterns and behavioral
+archetypes, respectively.
+
+These analyses provide additional context about
+participation and engagement but do not directly
+identify the causal effects of the blackout.
+
+## Overall Interpretation
+
+Reddit activity reflects a combination of community
+structure, external events, individual participation
+patterns and changes in archive collection practices.
+
+Distinguishing these mechanisms is essential for
+interpreting post-blackout trends responsibly.
+
+# Technical Appendix
+
+## Data Processing
+
+The Reddit dataset was processed using PySpark on AWS EC2,
+with Parquet files accessed through requester-pays Amazon S3.
+
+Monthly aggregates were cached to avoid repeated processing.
+Feature datasets were transferred locally for statistical
+analysis, NLP, machine learning and visualization.
+
+## Q3: Comment Concentration
+
+- Monthly author-level comment counts.
+- Top 1% of authors, rounded up.
+- Minimum 100 eligible authors in every analyzed month.
+- Exclusion of user-profile and identified NSFW communities.
+- Matched-community comparison across months.
+- Concentration comparison by community size.
+
+## Q4: Activity Spike Detection
+
+- Combined daily comment and submission activity.
+- Top 500 communities by activity.
+- Trailing 28-day activity baseline.
+- Minimum daily activity of 100 records.
+- Minimum baseline activity of 20 records.
+- Activity at least twice the baseline.
+- Z-score greater than 3.
+- Detection begins August 1, 2023.
+- Baseline excludes the current observation.
+- Candidate dates require at least three spiking communities
+  and the empirical 95th-percentile count threshold.
+- Highest-ranked five dates, including boundary ties.
+- Six dates and 84 community-date pairs analyzed using NLP.
+- TF-IDF unigram and bigram analysis of submission titles.
+- Up to 500 sampled titles per community-date pair.
+- Manual inspection of representative titles.
+
+## Q9: AI Discussion and Sentiment
+
+- Keyword-based identification of AI-related comments.
+- Normalized mentions per 1,000 eligible comments.
+- Deterministic sampling within subreddits.
+- VADER compound sentiment scoring.
+- Positive, neutral and negative sentiment classification.
+- Comparison across five community categories.
+
+## Q10: Linguistic Engagement Analysis
+
+- Deterministic sampling of submissions.
+- Title length, questions, numbers and exclamation marks.
+- Emotional language measured using VADER.
+- Engagement ranking within subreddit-month groups.
+- High-engagement classification based on relative rank.
+- Spearman rank correlation for title length.
+
+## Q15: User Behavioral Clustering
+
+- Deterministic author sampling.
+- Six behavioral activity features.
+- Log transformation of skewed count features.
+- StandardScaler feature normalization.
+- K-Means clustering with k between 3 and 6.
+- Silhouette score for model selection.
+- PCA for visualization of cluster separation.
+
+## Q16: Community Health Forecasting
+
+- Monthly subreddit activity panel.
+- Comment volume and distinct active authors.
+- Monthly growth rates and comment concentration.
+- Average comment activity over the following three months.
+- Growing: future activity increases by more than 10%.
+- Declining: future activity decreases by more than 10%.
+- Stable: activity changes within 10%.
+- Chronological training and testing.
+- Random Forest and majority-class baseline.
+- Macro F1, balanced accuracy and confusion matrix.
+
+## Software
+
+Python, PySpark, Pandas, NumPy, scikit-learn,
+VADER, Matplotlib, PyArrow, Jupyter and AWS S3.
+
+## Final Model Evaluation
+
+The Q16 Random Forest used 150 trees, maximum depth
+of 10, minimum leaf size of 20 and balanced class weights.
+
+Training observations: 213,492.
+Testing observations: 34,866.
+Held-out forecast month: April 2024.
+
+Baseline macro F1: 0.1972.
+Random Forest macro F1: 0.4383.
+Balanced accuracy: 0.4464.
+
+## Methodological Limitations
+
+- Q3 NSFW classification uses three sampled months.
+- Q4 coincident activity does not establish causation.
+- Q9 VADER measures general textual sentiment.
+- Q10 associations do not establish causal effects.
+- Q15 behavioral clusters cannot confirm bot identity.
+- Q16 does not include reply depth.
+- Q16 uses future commenting activity as a health proxy.
+- Sampled NLP analyses and single-month forecast evaluation limit generalization.
+
+## Computational Environment
+
+AWS EC2 t3.large, PySpark 4.3.0, Hadoop 3.5.0,
+Python 3.12 and requester-pays S3.
+
+Local analysis used Python 3.13 on Apple Silicon,
+with Jupyter and Quarto for reproducible reporting.
+
+Local package versions are recorded in
+requirements-divya.txt.
+
+## Spark Infrastructure and Performance Decisions
+
+Large-scale processing was performed on a single AWS
+EC2 t3.large instance with 2 vCPUs, 7.6 GiB of usable
+system memory and a 96 GB root volume.
+
+The environment used PySpark 4.3.0, Hadoop 3.5.0
+and Python 3.12.
+
+The source archive contains approximately 446 GiB
+of Reddit comments and submissions in Parquet format.
+
+### Performance Decisions
+
+- Read source data directly from requester-pays S3.
+- Process individual year and month partitions.
+- Select only columns required for each analysis.
+- Store intermediate monthly and daily aggregates.
+- Skip completed partitions using completion markers.
+- Transfer compact aggregates to the local machine.
+- Use deterministic sampling for text and user modeling.
+- Run computationally expensive Spark jobs sequentially
+  to avoid competing for limited instance resources.
+
+These decisions reduced repeated source scans and
+avoided downloading the complete archive locally.
+
+### Timezone
+
+Our Spark processing uses UTC. Other group analyses
+use America/New_York. Daily event boundaries may
+therefore differ slightly across analyses.
+
+
+## Analytical Implementation
+
+| Analysis | Source Code |
+|---|---|
+| Spark aggregation | [Aggregation script](scripts/01_aggregate_reddit.py) |
+| Q3 | [Concentration](scripts/02_q3_concentration.py) |
+| Q3 community size | [Size analysis](scripts/12_q3_community_size.py) |
+| Q4 | [Spike detection](scripts/03_q4_spikes.py) |
+| Q4 NLP | [Event verification](scripts/04_q4_nlp.py) |
+| Feature extraction | [Extraction script](scripts/05_extract_features.py) |
+| Q9 | [AI sentiment](scripts/08_q9_ai_sentiment.py) |
+| Q10 | [Title engagement](scripts/09_q10_title_features.py) |
+| Q15 | [User clustering](scripts/10_q15_user_clustering.py) |
+| Q16 | [Health forecasting](scripts/06_q16_health.py) |

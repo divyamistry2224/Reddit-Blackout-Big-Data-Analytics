@@ -1,0 +1,35 @@
+[     0s] done
+[     5s] 44,055 comments to embed
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12155.28it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                        | Status     |  | 
+---------------------------+------------+--+-
+classifier.dense.weight    | UNEXPECTED |  | 
+classifier.out_proj.weight | UNEXPECTED |  | 
+classifier.dense.bias      | UNEXPECTED |  | 
+classifier.out_proj.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[    10s] embedded 64/44,055
+[    72s] embedded 3,264/44,055
+[   152s] embedded 6,464/44,055
+[   252s] embedded 9,664/44,055
+[   359s] embedded 12,864/44,055
+[   483s] embedded 16,064/44,055
+[   622s] embedded 19,264/44,055
+[   784s] embedded 22,464/44,055
+[   969s] embedded 25,664/44,055
+[  1193s] embedded 28,864/44,055
+[  1474s] embedded 32,064/44,055
+[  1799s] embedded 35,264/44,055
+[  2243s] embedded 38,464/44,055
+[  2863s] embedded 41,664/44,055
+[  3386s] embeddings ready (44055, 768)
+[  3443s] controversial logistic on embeddings done
+[  3524s] controversial MLP on embeddings done
+[  3578s] downvoted logistic on embeddings done
+[  3651s] downvoted MLP on embeddings done
+[  3710s] either logistic on embeddings done
+[  3795s] either MLP on embeddings done
+[  3795s] done

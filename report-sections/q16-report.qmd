@@ -1,0 +1,118 @@
+# Q16: Predicting Community Health
+
+## Research Question
+
+Can recent subreddit activity and participation patterns
+predict whether a community will grow, decline or remain
+stable over the following three months?
+
+## Methodology
+
+The analysis uses monthly subreddit aggregates covering
+June 2023 through July 2024.
+
+Six predictors were constructed:
+
+- Total comments
+- Number of active authors
+- Top 1% author concentration
+- Monthly comment growth
+- Monthly author growth
+- Comments per author
+
+Future community activity was defined using average
+monthly comment volume over the following three months.
+
+Communities were classified as:
+
+- Growing: activity increases by more than 10%.
+- Declining: activity decreases by more than 10%.
+- Stable: activity changes within 10%.
+
+A Random Forest classifier with 150 trees, maximum depth
+of 10, minimum leaf size of 20 and balanced class weights
+was compared against a majority-class baseline.
+
+Chronological splitting was used to prevent future
+information from entering the training data. Training
+label windows were separated from the held-out forecast
+period.
+
+## Results
+
+The complete dataset contained 63,792 candidate
+communities, with 213,492 training observations and
+34,866 testing observations.
+
+April 2024 was the held-out forecast month, with future
+activity measured from May through July 2024.
+
+| Metric | Result |
+|---|---:|
+| Months covered | 14 |
+| Candidate communities | 63,792 |
+| Training observations | 213,492 |
+| Testing observations | 34,866 |
+| Baseline macro F1 | 0.1972 |
+| Random Forest macro F1 | 0.4383 |
+| Balanced accuracy | 0.4464 |
+| Overall accuracy (rounded) | 44% |
+
+The Random Forest achieved approximately 122.3%
+higher macro F1 than the majority-class baseline.
+
+This indicates improved performance across the three
+classes, rather than necessarily improved overall
+classification accuracy.
+
+## Classification Performance
+
+| Class | Precision | Recall | F1 | Support |
+|---|---:|---:|---:|---:|
+| Declining | 0.49 | 0.37 | 0.42 | 11,880 |
+| Growing | 0.51 | 0.48 | 0.49 | 14,646 |
+| Stable | 0.34 | 0.49 | 0.40 | 8,340 |
+
+Growing communities achieved the highest F1 score.
+Stable communities had the lowest precision, while
+declining communities had the lowest recall.
+
+The results suggest that recent activity provides useful
+predictive information, although classification performance
+remains modest.
+
+## Feature Importance
+
+| Feature | Importance |
+|---|---:|
+| Comment growth | 26.42% |
+| Total comments | 19.54% |
+| Author growth | 17.18% |
+| Comments per author | 13.87% |
+| Active authors | 12.27% |
+| Top 1% concentration | 10.72% |
+
+Comment growth and total comments together account for
+45.96% of the model's impurity-based feature importance.
+
+Recent activity trends and comment volume were particularly
+informative to the fitted model. Feature importance does
+not establish causal relationships.
+
+![Random Forest feature importance](figures/final-divya/q16_feature_importance.png)
+
+![Held-out test month confusion matrix](figures/final-divya/q16_confusion_matrix.png)
+
+## Limitations
+
+Although the complete fourteen-month archive was used,
+the model was evaluated on only one held-out forecast
+month.
+
+Reply depth was not included. Future comment volume is
+a proxy for community health rather than a comprehensive
+measure of community quality, retention or sustainability.
+
+The results therefore demonstrate limited predictive
+potential rather than a production-ready forecasting
+system.

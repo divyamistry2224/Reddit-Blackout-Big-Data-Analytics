@@ -1,0 +1,21 @@
+/* Compact tables so the wide comparison tables fit the page */
+table {
+  font-size: 0.86rem;
+}
+
+table td,
+table th {
+  vertical-align: top;
+}
+
+/* Tables are the main evidence here, so give their captions some weight */
+.table-caption,
+caption {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Updated-questions table: emphasise the new wording */
+#tbl-questions td:nth-child(3) {
+  background-color: #f3f7fd;
+}

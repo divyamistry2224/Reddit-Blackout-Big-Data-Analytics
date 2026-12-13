@@ -1,0 +1,899 @@
+{
+  "ledger": [
+    {
+      "month": "2023-06",
+      "role": "blackout month (collected ~72 days late)",
+      "n_all": 27927264,
+      "c_delay_med_days": 68.546,
+      "c_delay_p90_days": 79.167,
+      "c_deleted_pct": 3.082,
+      "c_removed_pct": 5.419,
+      "c_controversial_pct": 1.856,
+      "c_score_eq1_pct": 42.764,
+      "s_deleted_pct": 25.006,
+      "s_score_ge100_pct": 6.077,
+      "s_comments_per_post": 6.297,
+      "score_valid": true
+    },
+    {
+      "month": "2023-07",
+      "role": "transition",
+      "n_all": 28000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 11.706,
+      "c_deleted_pct": 1.327,
+      "c_removed_pct": 3.912,
+      "c_controversial_pct": 0.56,
+      "c_score_eq1_pct": 82.779,
+      "s_deleted_pct": 5.623,
+      "s_score_ge100_pct": 1.13,
+      "s_comments_per_post": 1.419,
+      "score_valid": true
+    },
+    {
+      "month": "2023-08",
+      "role": "scores frozen at posting",
+      "n_all": 35000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.617,
+      "c_removed_pct": 3.99,
+      "c_controversial_pct": 0.0,
+      "c_score_eq1_pct": 99.688,
+      "s_deleted_pct": 0.595,
+      "s_score_ge100_pct": 0.0,
+      "s_comments_per_post": 0.215,
+      "score_valid": false
+    },
+    {
+      "month": "2023-09",
+      "role": "scores frozen at posting",
+      "n_all": 30000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.558,
+      "c_removed_pct": 3.379,
+      "c_controversial_pct": 0.01,
+      "c_score_eq1_pct": 99.099,
+      "s_deleted_pct": 0.522,
+      "s_score_ge100_pct": 0.0,
+      "s_comments_per_post": 0.215,
+      "score_valid": false
+    },
+    {
+      "month": "2023-10",
+      "role": "scores frozen at posting",
+      "n_all": 31000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.577,
+      "c_removed_pct": 3.43,
+      "c_controversial_pct": 0.017,
+      "c_score_eq1_pct": 99.124,
+      "s_deleted_pct": 0.896,
+      "s_score_ge100_pct": 0.237,
+      "s_comments_per_post": 4.577,
+      "score_valid": false
+    },
+    {
+      "month": "2023-11",
+      "role": "valid",
+      "n_all": 34000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.407,
+      "c_removed_pct": 3.001,
+      "c_controversial_pct": 2.079,
+      "c_score_eq1_pct": 46.585,
+      "s_deleted_pct": 1.011,
+      "s_score_ge100_pct": 4.699,
+      "s_comments_per_post": 6.198,
+      "score_valid": true
+    },
+    {
+      "month": "2023-12",
+      "role": "valid",
+      "n_all": 31000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.232,
+      "c_removed_pct": 2.932,
+      "c_controversial_pct": 2.05,
+      "c_score_eq1_pct": 44.354,
+      "s_deleted_pct": 0.84,
+      "s_score_ge100_pct": 4.247,
+      "s_comments_per_post": 5.584,
+      "score_valid": true
+    },
+    {
+      "month": "2024-01",
+      "role": "valid",
+      "n_all": 31000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.226,
+      "c_removed_pct": 3.028,
+      "c_controversial_pct": 1.982,
+      "c_score_eq1_pct": 47.887,
+      "s_deleted_pct": 1.339,
+      "s_score_ge100_pct": 3.624,
+      "s_comments_per_post": 5.946,
+      "score_valid": true
+    },
+    {
+      "month": "2024-02",
+      "role": "valid",
+      "n_all": 34000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.239,
+      "c_removed_pct": 3.053,
+      "c_controversial_pct": 2.0,
+      "c_score_eq1_pct": 48.685,
+      "s_deleted_pct": 1.223,
+      "s_score_ge100_pct": 4.834,
+      "s_comments_per_post": 6.306,
+      "score_valid": true
+    },
+    {
+      "month": "2024-03",
+      "role": "valid",
+      "n_all": 33000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.253,
+      "c_removed_pct": 2.907,
+      "c_controversial_pct": 1.955,
+      "c_score_eq1_pct": 48.441,
+      "s_deleted_pct": 1.229,
+      "s_score_ge100_pct": 4.515,
+      "s_comments_per_post": 4.842,
+      "score_valid": true
+    },
+    {
+      "month": "2024-04",
+      "role": "valid",
+      "n_all": 32000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.212,
+      "c_removed_pct": 3.045,
+      "c_controversial_pct": 1.948,
+      "c_score_eq1_pct": 43.871,
+      "s_deleted_pct": 0.97,
+      "s_score_ge100_pct": 4.729,
+      "s_comments_per_post": 6.04,
+      "score_valid": true
+    },
+    {
+      "month": "2024-05",
+      "role": "valid",
+      "n_all": 32000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.265,
+      "c_removed_pct": 3.782,
+      "c_controversial_pct": 1.969,
+      "c_score_eq1_pct": 43.494,
+      "s_deleted_pct": 1.023,
+      "s_score_ge100_pct": 5.117,
+      "s_comments_per_post": 6.266,
+      "score_valid": true
+    },
+    {
+      "month": "2024-06",
+      "role": "valid",
+      "n_all": 33000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.271,
+      "c_removed_pct": 3.132,
+      "c_controversial_pct": 1.922,
+      "c_score_eq1_pct": 44.12,
+      "s_deleted_pct": 1.064,
+      "s_score_ge100_pct": 4.951,
+      "s_comments_per_post": 6.547,
+      "score_valid": true
+    },
+    {
+      "month": "2024-07",
+      "role": "valid",
+      "n_all": 35000000,
+      "c_delay_med_days": 0.0,
+      "c_delay_p90_days": 0.0,
+      "c_deleted_pct": 0.195,
+      "c_removed_pct": 3.643,
+      "c_controversial_pct": 1.911,
+      "c_score_eq1_pct": 44.818,
+      "s_deleted_pct": 1.059,
+      "s_score_ge100_pct": 5.072,
+      "s_comments_per_post": 6.485,
+      "score_valid": true
+    }
+  ],
+  "q5_model": {
+    "n_candidates": 9310,
+    "n_dark": 3021,
+    "long_run_pct_vs_open": {
+      "\u22642 days (planned)": 29.29,
+      "3\u20137 days": 24.36,
+      "8\u201314 days": 7.66,
+      ">14 days": -30.62
+    },
+    "long_run_ci_pct": {
+      "\u22642 days (planned)": [
+        22.09,
+        36.93
+      ],
+      "3\u20137 days": [
+        17.29,
+        31.86
+      ],
+      "8\u201314 days": [
+        -2.65,
+        19.06
+      ],
+      ">14 days": [
+        -41.8,
+        -17.29
+      ]
+    },
+    "long_run_p": {
+      "\u22642 days (planned)": 1.65728268542776e-18,
+      "3\u20137 days": 2.8777416708317515e-13,
+      "8\u201314 days": 0.15094476342525576,
+      ">14 days": 4.573716259406346e-05
+    },
+    "long_run_median_pct_vs_open": {
+      "\u22642 days (planned)": 6.58,
+      "3\u20137 days": 2.12,
+      "8\u201314 days": -4.03,
+      ">14 days": -13.07
+    },
+    "closure_pp_vs_open": {
+      "\u22642 days (planned)": -3.17,
+      "3\u20137 days": -3.69,
+      "8\u201314 days": -2.59,
+      ">14 days": 3.8
+    },
+    "dose_pct_per_doubling": -16.53902177707462,
+    "dose_p": 2.422387277198845e-13,
+    "matched_pct": {
+      "\u22642 days (planned)": 38.91,
+      "3\u20137 days": 30.3,
+      "8\u201314 days": -2.01,
+      ">14 days": -30.28
+    },
+    "inactive_2024_pct": {
+      "open": 5.12,
+      "\u22642 days (planned)": 0.96,
+      "3\u20137 days": 0.91,
+      "8\u201314 days": 1.59,
+      ">14 days": 8.5
+    },
+    "gbt_delta_r2": -0.00246448158972327,
+    "gbt_r2": {
+      "+ blackout length": 0.013590847535377981,
+      "size + category": 0.016055329125101252
+    }
+  },
+  "q7_volume": {
+    "peak_month": "2023-06",
+    "peak_vs_2024_mean": 1.5695658731745468,
+    "june_overwrite_share_pct": 0.178916509501551,
+    "later_overwrite_share_pct": 0.0013205392516192065
+  },
+  "q7_themes_top_by_month": {
+    "2023-06": "API & third-party apps",
+    "2023-07": "Leadership (spez)",
+    "2023-08": "Ads, app & UX",
+    "2023-09": "Ads, app & UX",
+    "2023-10": "Ads, app & UX",
+    "2023-11": "Ads, app & UX",
+    "2023-12": "Ads, app & UX",
+    "2024-01": "Ads, app & UX",
+    "2024-02": "Moderators & admins",
+    "2024-03": "IPO & stock",
+    "2024-04": "Ads, app & UX",
+    "2024-05": "Moderators & admins",
+    "2024-06": "Moderators & admins",
+    "2024-07": "Moderators & admins"
+  },
+  "q7_sentiment": {
+    "gap_by_month": {
+      "2023-06": -0.156,
+      "2023-07": -0.097,
+      "2023-08": -0.124,
+      "2023-09": -0.121,
+      "2023-10": -0.141,
+      "2023-11": -0.052,
+      "2023-12": -0.093,
+      "2024-01": -0.108,
+      "2024-02": -0.12,
+      "2024-03": -0.12,
+      "2024-04": -0.115,
+      "2024-05": -0.117,
+      "2024-06": -0.113,
+      "2024-07": -0.088
+    },
+    "gap_june": -0.1562486790927748,
+    "gap_2024_mean": -0.1114516423400048,
+    "june_meta_sent_if_overwrites_kept": -0.09112820859583154,
+    "june_meta_sent_overwrites_removed": -0.09088142516153554,
+    "dark_minus_open_2023_06_to_09": -0.01343282031513548
+  },
+  "q8_tone_by_category": {
+    "toxicity": {
+      "Gaming": 0.076,
+      "Hobbies": 0.051,
+      "Memes": 0.15,
+      "News": 0.113,
+      "Support": 0.094
+    },
+    "politeness": {
+      "Gaming": 0.213,
+      "Hobbies": 0.256,
+      "Memes": 0.181,
+      "News": 0.159,
+      "Support": 0.203
+    },
+    "sarcasm": {
+      "Gaming": 0.249,
+      "Hobbies": 0.235,
+      "Memes": 0.302,
+      "News": 0.33,
+      "Support": 0.214
+    }
+  },
+  "q8_fe": [
+    {
+      "sample": "valid",
+      "outcome": "score_pct",
+      "tone": "toxicity",
+      "coef_per_sd": 0.0026,
+      "se": 0.0022,
+      "p": 0.2349,
+      "note": ""
+    },
+    {
+      "sample": "valid",
+      "outcome": "score_pct",
+      "tone": "politeness",
+      "coef_per_sd": -0.0031,
+      "se": 0.0023,
+      "p": 0.1706,
+      "note": ""
+    },
+    {
+      "sample": "valid",
+      "outcome": "score_pct",
+      "tone": "sarcasm",
+      "coef_per_sd": 0.0101,
+      "se": 0.0037,
+      "p": 0.0061,
+      "note": ""
+    },
+    {
+      "sample": "valid",
+      "outcome": "contro_pp",
+      "tone": "toxicity",
+      "coef_per_sd": -0.0333,
+      "se": 0.1635,
+      "p": 0.8389,
+      "note": ""
+    },
+    {
+      "sample": "valid",
+      "outcome": "contro_pp",
+      "tone": "politeness",
+      "coef_per_sd": -0.7102,
+      "se": 0.1722,
+      "p": 0.0,
+      "note": ""
+    },
+    {
+      "sample": "valid",
+      "outcome": "contro_pp",
+      "tone": "sarcasm",
+      "coef_per_sd": 0.2204,
+      "se": 0.1428,
+      "p": 0.1228,
+      "note": ""
+    },
+    {
+      "sample": "placebo",
+      "outcome": "score_pct",
+      "tone": "toxicity",
+      "coef_per_sd": -0.0009,
+      "se": 0.0006,
+      "p": 0.1531,
+      "note": ""
+    },
+    {
+      "sample": "placebo",
+      "outcome": "score_pct",
+      "tone": "politeness",
+      "coef_per_sd": 0.0017,
+      "se": 0.0008,
+      "p": 0.0319,
+      "note": ""
+    },
+    {
+      "sample": "placebo",
+      "outcome": "score_pct",
+      "tone": "sarcasm",
+      "coef_per_sd": 0.0003,
+      "se": 0.0007,
+      "p": 0.6226,
+      "note": ""
+    },
+    {
+      "sample": "placebo",
+      "outcome": "contro_pp",
+      "tone": "toxicity",
+      "coef_per_sd": 0.0,
+      "se": 0.0,
+      "p": NaN,
+      "note": "no variance in outcome (scores frozen at posting)"
+    },
+    {
+      "sample": "placebo",
+      "outcome": "contro_pp",
+      "tone": "politeness",
+      "coef_per_sd": 0.0,
+      "se": 0.0,
+      "p": NaN,
+      "note": "no variance in outcome (scores frozen at posting)"
+    },
+    {
+      "sample": "placebo",
+      "outcome": "contro_pp",
+      "tone": "sarcasm",
+      "coef_per_sd": 0.0,
+      "se": 0.0,
+      "p": NaN,
+      "note": "no variance in outcome (scores frozen at posting)"
+    }
+  ],
+  "q8_rho_median": {
+    "frozen months (placebo)": {
+      "politeness": 0.066,
+      "sarcasm": -0.01,
+      "toxicity": -0.008
+    },
+    "score-valid months": {
+      "politeness": -0.017,
+      "sarcasm": 0.045,
+      "toxicity": 0.048
+    }
+  },
+  "q13_models": [
+    {
+      "model": "title only (TF-IDF logit)",
+      "n": 176890,
+      "base_rate": 0.0575,
+      "AP": 0.0993,
+      "ROC_AUC": 0.6483,
+      "P@5%": 0.1279,
+      "lift": 2.2252
+    },
+    {
+      "model": "time only",
+      "n": 176890,
+      "base_rate": 0.0575,
+      "AP": 0.0659,
+      "ROC_AUC": 0.5363,
+      "P@5%": 0.0762,
+      "lift": 1.3261
+    },
+    {
+      "model": "title lexical + time",
+      "n": 176890,
+      "base_rate": 0.0575,
+      "AP": 0.0909,
+      "ROC_AUC": 0.6357,
+      "P@5%": 0.1158,
+      "lift": 2.0147
+    },
+    {
+      "model": "first hour only",
+      "n": 176890,
+      "base_rate": 0.0575,
+      "AP": 0.2721,
+      "ROC_AUC": 0.7989,
+      "P@5%": 0.3409,
+      "lift": 5.9319
+    },
+    {
+      "model": "full: title + time + first hour",
+      "n": 176890,
+      "base_rate": 0.0575,
+      "AP": 0.3013,
+      "ROC_AUC": 0.824,
+      "P@5%": 0.3599,
+      "lift": 6.2624
+    }
+  ],
+  "q13_by_group": [
+    {
+      "split": "cohort",
+      "group": "dark",
+      "n": 56054,
+      "base_rate": 0.0579,
+      "AP": 0.312,
+      "ROC_AUC": 0.8166,
+      "P@5%": 0.3754,
+      "lift": 6.4854
+    },
+    {
+      "split": "cohort",
+      "group": "open",
+      "n": 99464,
+      "base_rate": 0.067,
+      "AP": 0.3036,
+      "ROC_AUC": 0.8076,
+      "P@5%": 0.3797,
+      "lift": 5.6656
+    },
+    {
+      "split": "cohort",
+      "group": "other",
+      "n": 21372,
+      "base_rate": 0.012,
+      "AP": 0.147,
+      "ROC_AUC": 0.8377,
+      "P@5%": 0.1124,
+      "lift": 9.3803
+    },
+    {
+      "split": "dark_bucket",
+      "group": "3\u20137 days",
+      "n": 23887,
+      "base_rate": 0.0605,
+      "AP": 0.3353,
+      "ROC_AUC": 0.8216,
+      "P@5%": 0.4104,
+      "lift": 6.7793
+    },
+    {
+      "split": "dark_bucket",
+      "group": "8\u201314 days",
+      "n": 4106,
+      "base_rate": 0.0665,
+      "AP": 0.2648,
+      "ROC_AUC": 0.7605,
+      "P@5%": 0.3805,
+      "lift": 5.7226
+    },
+    {
+      "split": "dark_bucket",
+      "group": ">14 days",
+      "n": 4672,
+      "base_rate": 0.0501,
+      "AP": 0.265,
+      "ROC_AUC": 0.8222,
+      "P@5%": 0.2747,
+      "lift": 5.4842
+    },
+    {
+      "split": "dark_bucket",
+      "group": "not a candidate",
+      "n": 21372,
+      "base_rate": 0.012,
+      "AP": 0.147,
+      "ROC_AUC": 0.8377,
+      "P@5%": 0.1124,
+      "lift": 9.3803
+    },
+    {
+      "split": "dark_bucket",
+      "group": "open",
+      "n": 99464,
+      "base_rate": 0.067,
+      "AP": 0.3036,
+      "ROC_AUC": 0.8076,
+      "P@5%": 0.3797,
+      "lift": 5.6656
+    },
+    {
+      "split": "dark_bucket",
+      "group": "\u22642 days (planned)",
+      "n": 23389,
+      "base_rate": 0.0552,
+      "AP": 0.3086,
+      "ROC_AUC": 0.8251,
+      "P@5%": 0.3601,
+      "lift": 6.5195
+    },
+    {
+      "split": "month",
+      "group": "2024-05",
+      "n": 57622,
+      "base_rate": 0.0556,
+      "AP": 0.2895,
+      "ROC_AUC": 0.8256,
+      "P@5%": 0.3426,
+      "lift": 6.167
+    },
+    {
+      "split": "month",
+      "group": "2024-06",
+      "n": 60414,
+      "base_rate": 0.0578,
+      "AP": 0.3042,
+      "ROC_AUC": 0.8243,
+      "P@5%": 0.3566,
+      "lift": 6.1716
+    },
+    {
+      "split": "month",
+      "group": "2024-07",
+      "n": 58854,
+      "base_rate": 0.059,
+      "AP": 0.3108,
+      "ROC_AUC": 0.8229,
+      "P@5%": 0.38,
+      "lift": 6.4379
+    },
+    {
+      "split": "stress test (model trained on 2023-11..2024-04)",
+      "group": "2023-07",
+      "n": 47080,
+      "base_rate": 0.0441,
+      "AP": 0.0922,
+      "ROC_AUC": 0.6682,
+      "P@5%": 0.1279,
+      "lift": 2.8998
+    },
+    {
+      "split": "stress test (model trained on 2023-11..2024-04)",
+      "group": "June 12\u201330 (blackout)",
+      "n": 25167,
+      "base_rate": 0.0502,
+      "AP": 0.266,
+      "ROC_AUC": 0.8047,
+      "P@5%": 0.3188,
+      "lift": 6.3517
+    },
+    {
+      "split": "stress test (model trained on 2023-11..2024-04)",
+      "group": "June 1\u201311 (pre-blackout)",
+      "n": 7110,
+      "base_rate": 0.0546,
+      "AP": 0.264,
+      "ROC_AUC": 0.8056,
+      "P@5%": 0.3155,
+      "lift": 5.7813
+    }
+  ],
+  "q14_models": [
+    {
+      "label": "controversial",
+      "model": "text only (TF-IDF logit)",
+      "n": 14426,
+      "base_rate": 0.0242,
+      "AP": 0.0393,
+      "ROC_AUC": 0.5978,
+      "P@5%": 0.0499,
+      "lift": 2.0639
+    },
+    {
+      "label": "controversial",
+      "model": "context only (thread position, time, subreddit)",
+      "n": 14426,
+      "base_rate": 0.0242,
+      "AP": 0.0442,
+      "ROC_AUC": 0.6783,
+      "P@5%": 0.061,
+      "lift": 2.5225
+    },
+    {
+      "label": "controversial",
+      "model": "author history only",
+      "n": 14426,
+      "base_rate": 0.0242,
+      "AP": 0.0386,
+      "ROC_AUC": 0.606,
+      "P@5%": 0.0472,
+      "lift": 1.9492
+    },
+    {
+      "label": "controversial",
+      "model": "text lexical + context",
+      "n": 14426,
+      "base_rate": 0.0242,
+      "AP": 0.0451,
+      "ROC_AUC": 0.6895,
+      "P@5%": 0.0513,
+      "lift": 2.1212
+    },
+    {
+      "label": "controversial",
+      "model": "full: text + context + author",
+      "n": 14426,
+      "base_rate": 0.0242,
+      "AP": 0.0544,
+      "ROC_AUC": 0.717,
+      "P@5%": 0.0735,
+      "lift": 3.0385
+    },
+    {
+      "label": "downvoted",
+      "model": "text only (TF-IDF logit)",
+      "n": 14426,
+      "base_rate": 0.02,
+      "AP": 0.0269,
+      "ROC_AUC": 0.5743,
+      "P@5%": 0.0333,
+      "lift": 1.6616
+    },
+    {
+      "label": "downvoted",
+      "model": "context only (thread position, time, subreddit)",
+      "n": 14426,
+      "base_rate": 0.02,
+      "AP": 0.041,
+      "ROC_AUC": 0.6815,
+      "P@5%": 0.0541,
+      "lift": 2.7001
+    },
+    {
+      "label": "downvoted",
+      "model": "author history only",
+      "n": 14426,
+      "base_rate": 0.02,
+      "AP": 0.0319,
+      "ROC_AUC": 0.6086,
+      "P@5%": 0.0416,
+      "lift": 2.077
+    },
+    {
+      "label": "downvoted",
+      "model": "text lexical + context",
+      "n": 14426,
+      "base_rate": 0.02,
+      "AP": 0.0428,
+      "ROC_AUC": 0.6865,
+      "P@5%": 0.0596,
+      "lift": 2.977
+    },
+    {
+      "label": "downvoted",
+      "model": "full: text + context + author",
+      "n": 14426,
+      "base_rate": 0.02,
+      "AP": 0.0488,
+      "ROC_AUC": 0.7272,
+      "P@5%": 0.061,
+      "lift": 3.0462
+    },
+    {
+      "label": "either",
+      "model": "text only (TF-IDF logit)",
+      "n": 14426,
+      "base_rate": 0.0429,
+      "AP": 0.0615,
+      "ROC_AUC": 0.5946,
+      "P@5%": 0.0707,
+      "lift": 1.6485
+    },
+    {
+      "label": "either",
+      "model": "context only (thread position, time, subreddit)",
+      "n": 14426,
+      "base_rate": 0.0429,
+      "AP": 0.0886,
+      "ROC_AUC": 0.7006,
+      "P@5%": 0.1082,
+      "lift": 2.5212
+    },
+    {
+      "label": "either",
+      "model": "author history only",
+      "n": 14426,
+      "base_rate": 0.0429,
+      "AP": 0.0735,
+      "ROC_AUC": 0.6456,
+      "P@5%": 0.0957,
+      "lift": 2.2303
+    },
+    {
+      "label": "either",
+      "model": "text lexical + context",
+      "n": 14426,
+      "base_rate": 0.0429,
+      "AP": 0.0962,
+      "ROC_AUC": 0.7061,
+      "P@5%": 0.1207,
+      "lift": 2.8122
+    },
+    {
+      "label": "either",
+      "model": "full: text + context + author",
+      "n": 14426,
+      "base_rate": 0.0429,
+      "AP": 0.1073,
+      "ROC_AUC": 0.7324,
+      "P@5%": 0.147,
+      "lift": 3.4263
+    }
+  ],
+  "q14_top_terms": {
+    "controversial": [
+      "jersey",
+      "know you",
+      "tekken",
+      "see an",
+      "challenged",
+      "last week",
+      "that my",
+      "it lot",
+      "into your",
+      "shoe",
+      "is out",
+      "israel",
+      "so cool",
+      "defending",
+      "agree on"
+    ],
+    "safe": [
+      "full",
+      "did you",
+      "with the",
+      "re not",
+      "today",
+      "they have",
+      "totally",
+      "if you",
+      "happen",
+      "name",
+      "do that",
+      "usually",
+      "see",
+      "to say",
+      "know that"
+    ]
+  },
+  "q14_tone_ablation": [
+    {
+      "label": "controversial",
+      "features": "without toxicity",
+      "n": 1800,
+      "base_rate": 0.0233,
+      "AP": 0.0592,
+      "ROC_AUC": 0.6938,
+      "P@5%": 0.1,
+      "lift": 4.2857
+    },
+    {
+      "label": "controversial",
+      "features": "with toxicity",
+      "n": 1800,
+      "base_rate": 0.0233,
+      "AP": 0.0469,
+      "ROC_AUC": 0.6857,
+      "P@5%": 0.0667,
+      "lift": 2.8571
+    },
+    {
+      "label": "either",
+      "features": "without toxicity",
+      "n": 1800,
+      "base_rate": 0.0461,
+      "AP": 0.0948,
+      "ROC_AUC": 0.6991,
+      "P@5%": 0.1333,
+      "lift": 2.8916
+    },
+    {
+      "label": "either",
+      "features": "with toxicity",
+      "n": 1800,
+      "base_rate": 0.0461,
+      "AP": 0.0795,
+      "ROC_AUC": 0.6602,
+      "P@5%": 0.0889,
+      "lift": 1.9277
+    }
+  ]
+}

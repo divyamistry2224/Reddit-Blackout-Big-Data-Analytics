@@ -1,0 +1,65 @@
+# Q10. Linguistic Features and Post Engagement
+
+This analysis examines the relationship between submission
+titles and engagement using 79,966 sampled posts from November
+2023, March 2024 and July 2024.
+
+The linguistic features include question marks, numbers,
+exclamation marks, emotional language and title length.
+Engagement is evaluated relative to submissions within the
+same subreddit and month.
+
+Titles containing question marks had a high-engagement rate
+of 11.55%, compared with 7.29% for titles without question
+marks, a difference of 4.26 percentage points.
+
+![Title features and engagement](figures/final-divya/q10_title_features.png)
+
+Title length had a Spearman correlation of 0.045
+(p = 3.48e-37), indicating a statistically significant
+but practically weak relationship with engagement.
+
+![Title length and engagement](figures/final-divya/q10_title_length.png)
+
+These findings suggest that linguistic characteristics are
+associated with engagement, although community context,
+subject matter and posting conditions may also contribute.
+The analysis does not establish causation.
+
+# Q15. User Behavioral Archetypes
+
+K-Means clustering was applied to 87,155 sampled Reddit
+authors observed in March 2024.
+
+Six behavioral features were used: comment count,
+submission count, active days, distinct communities,
+submission share and activity per active day.
+
+Models with three to six clusters were evaluated.
+The six-cluster model achieved the highest tested
+silhouette score of 0.4593.
+
+![Cluster selection](figures/final-divya/q15_cluster_selection.png)
+
+| Behavioral archetype | Authors | Share |
+|---|---:|---:|
+| Regular commenters | 16,677 | 19.13% |
+| Occasional commenters | 33,861 | 38.85% |
+| Cross-community power contributors | 7,611 | 8.73% |
+| Submission-focused contributors | 3,883 | 4.46% |
+| Occasional submitters | 17,925 | 20.57% |
+| Mixed casual contributors | 7,198 | 8.26% |
+
+![Behavioral archetype distribution](figures/final-divya/q15_cluster_distribution.png)
+
+Occasional commenters form the largest cluster.
+Cross-community power contributors represent 8.73%
+of the sample but have median activity of 69 comments,
+20 active days and participation in 17 communities.
+
+![PCA visualization of user clusters](figures/final-divya/q15_user_clusters.png)
+
+These results demonstrate heterogeneity in observed
+participation patterns. However, inactive lurkers cannot
+be identified from activity records, and clustering alone
+cannot establish bot identity or lifetime user behavior.

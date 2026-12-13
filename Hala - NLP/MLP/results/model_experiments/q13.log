@@ -1,0 +1,19 @@
+/tmp/claude-1000/s/225155062326/scratchpad/mdl/experiments.py:143: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  Q["hour"], Q["dow"] = local.dt.hour, local.dt.dayofweek
+[    13s] Q13: 601,047 posts; train 344,800, test 176,890
+[   118s] title score done
+[   151s] Q13 full | HGB (notebook) AP 0.3013
+[   200s] Q13 full | HGB, slower + more trees AP 0.3024
+[   249s] Q13 full | HGB, small + regularised AP 0.3022
+[   283s] Q13 full | HGB, class-balanced AP 0.3008
+[   304s] Q13 full | logistic regression AP 0.2729
+[   331s] Q13 at posting (title + time) | HGB (notebook) AP 0.1075
+[   373s] Q13 at posting (title + time) | HGB, slower + more trees AP 0.1090
+[   409s] Q13 at posting (title + time) | HGB, small + regularised AP 0.1090
+[   438s] Q13 at posting (title + time) | HGB, class-balanced AP 0.1079
+[   460s] Q13 at posting (title + time) | logistic regression AP 0.1013
+[   623s] Q13 curve 0.1 AP 0.2793
+[   627s] Q13 curve 0.25 AP 0.2937
+[   635s] Q13 curve 0.5 AP 0.2971
+[   650s] Q13 curve 1.0 AP 0.3013
+[   650s] done

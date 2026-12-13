@@ -1,0 +1,80 @@
+# Discussion: Behavioral Change and Measurement Effects
+
+The June 2023 blackout created both a disruption
+in community activity and a challenge for interpreting
+the Reddit archive.
+
+The collection timing changed substantially during
+the observation period. Consequently, changes in
+recorded engagement, scores and deletion rates
+cannot automatically be interpreted as changes in
+user behavior.
+
+## Author Concentration
+
+Q3 examines whether participation became more
+concentrated among a small proportion of authors.
+
+The matched-community design reduces changes in
+community composition across months. Comparing
+communities by size also reveals structural
+differences in participation.
+
+Across 17,630 matched communities, the median
+within-community concentration change was +0.67
+percentage points, with 57.11% of communities
+experiencing increased concentration.
+
+Large communities exhibited higher median
+concentration than smaller communities.
+
+However, June is not a clean pre-blackout baseline.
+Observed concentration changes therefore cannot
+be attributed causally to the blackout.
+
+## External Events and Activity Spikes
+
+Q4 provides an alternative explanation for abrupt
+changes in community activity.
+
+Post-title analysis identifies shared discussions
+related to sports transfers, gaming announcements
+and entertainment events.
+
+The complete analysis identified 22 candidate dates.
+NLP verification examined six dates covering 84
+community-date pairs and identified 53 sampled
+title records matching five selected discussion topics.
+
+This demonstrates why temporal coincidence alone
+is insufficient when interpreting activity changes.
+
+## Community Health
+
+Q16 extends descriptive analysis into forecasting
+future community activity.
+
+Recent comment growth and total comment volume
+provide useful predictive signals. However, modest
+classification performance suggests that activity
+features alone cannot fully explain future
+community behavior.
+
+## Supplementary Analyses
+
+Q9, Q10 and Q15 examine AI-related discussion,
+linguistic engagement patterns and behavioral
+archetypes, respectively.
+
+These analyses provide additional context about
+participation and engagement but do not directly
+identify the causal effects of the blackout.
+
+## Overall Interpretation
+
+Reddit activity reflects a combination of community
+structure, external events, individual participation
+patterns and changes in archive collection practices.
+
+Distinguishing these mechanisms is essential for
+interpreting post-blackout trends responsibly.

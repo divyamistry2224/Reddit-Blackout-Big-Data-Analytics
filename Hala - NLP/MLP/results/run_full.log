@@ -1,0 +1,746 @@
+Input Notebook:  reddit_nlp_ml.ipynb
+Output Notebook: reddit_nlp_ml_executed.ipynb
+/home/ubuntu/reddit-nlp-ml/.venv/lib/python3.11/site-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Using incubator modules: jdk.incubator.vector
+
+:: loading settings :: url = jar:file:/home/ubuntu/reddit-nlp-ml/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/ubuntu/.ivy2.5.2/cache
+The jars for the packages stored in: /home/ubuntu/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-34aa8e76-fc94-439c-bb4d-b6a019f02d41;1.0
+	confs: [default]
+:: loading settings :: url = jar:file:/home/ubuntu/reddit-nlp-ml/.venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/ubuntu/.ivy2.5.2/cache
+The jars for the packages stored in: /home/ubuntu/.ivy2.5.2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-34aa8e76-fc94-439c-bb4d-b6a019f02d41;1.0
+	confs: [default]
+
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 418ms :: artifacts dl 24ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-34aa8e76-fc94-439c-bb4d-b6a019f02d41
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.4.1 in central
+	found software.amazon.awssdk#bundle;2.24.6 in central
+	found org.wildfly.openssl#wildfly-openssl;1.1.3.Final in central
+:: resolution report :: resolve 418ms :: artifacts dl 24ms
+	:: modules in use:
+	org.apache.hadoop#hadoop-aws;3.4.1 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.1.3.Final from central in [default]
+	software.amazon.awssdk#bundle;2.24.6 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-34aa8e76-fc94-439c-bb4d-b6a019f02d41
+	confs: [default]
+
+	0 artifacts copied, 3 already retrieved (0kB/17ms)
+	0 artifacts copied, 3 already retrieved (0kB/17ms)
+
+26/12/08 00:44:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/08 00:44:24 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+26/12/08 00:44:25 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/08 00:44:25 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+
+Spark 4.0.3, Hadoop 3.4.1, parallelism 16
+
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+Ending Cell 10-----------------------------------------
+Executing Cell 11--------------------------------------
+table    comments  submissions
+month                         
+2023-06     0.124        0.108
+2023-07     0.115        0.093
+2023-08     0.135        0.108
+2023-09     0.117        0.093
+2023-10     0.118        0.099
+2023-11     0.139        0.105
+2023-12     0.122        0.102
+2024-01     0.111        0.097
+2024-02     0.129        0.102
+2024-03     0.118        0.095
+2024-04     0.117        0.098
+2024-05     0.118        0.100
+2024-06     0.122        0.104
+2024-07     0.120        0.098
+files: 4,255 | selected: 504 | rows read ≈ 11.9% of the archive
+
+Ending Cell 11-----------------------------------------
+Executing Cell 12--------------------------------------
+Ending Cell 12-----------------------------------------
+Executing Cell 13--------------------------------------
+Ending Cell 13-----------------------------------------
+Executing Cell 14--------------------------------------
+Ending Cell 14-----------------------------------------
+Executing Cell 15--------------------------------------
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+
+      month                                      role     n_all  c_delay_med_days  c_delay_p90_days  c_deleted_pct  c_removed_pct  c_controversial_pct  c_score_eq1_pct  s_deleted_pct  \
+0   2023-06  blackout month (collected ~72 days late)  27927264             68.55             79.17           3.08           5.42                 1.86            42.76          25.01   
+1   2023-07                                transition  28000000              0.00             11.71           1.33           3.91                 0.56            82.78           5.62   
+2   2023-08                  scores frozen at posting  35000000              0.00              0.00           0.62           3.99                 0.00            99.69           0.59   
+3   2023-09                  scores frozen at posting  30000000              0.00              0.00           0.56           3.38                 0.01            99.10           0.52   
+4   2023-10                  scores frozen at posting  31000000              0.00              0.00           0.58           3.43                 0.02            99.12           0.90   
+5   2023-11                                     valid  34000000              0.00              0.00           0.41           3.00                 2.08            46.58           1.01   
+6   2023-12                                     valid  31000000              0.00              0.00           0.23           2.93                 2.05            44.35           0.84   
+7   2024-01                                     valid  31000000              0.00              0.00           0.23           3.03                 1.98            47.89           1.34   
+8   2024-02                                     valid  34000000              0.00              0.00           0.24           3.05                 2.00            48.68           1.22   
+9   2024-03                                     valid  33000000              0.00              0.00           0.25           2.91                 1.96            48.44           1.23   
+10  2024-04                                     valid  32000000              0.00              0.00           0.21           3.05                 1.95            43.87           0.97   
+11  2024-05                                     valid  32000000              0.00              0.00           0.27           3.78                 1.97            43.49           1.02   
+12  2024-06                                     valid  33000000              0.00              0.00           0.27           3.13                 1.92            44.12           1.06   
+13  2024-07                                     valid  35000000              0.00              0.00           0.20           3.64                 1.91            44.82           1.06   
+
+    s_score_ge100_pct  s_comments_per_post  
+0                6.08                 6.30  
+1                1.13                 1.42  
+2                0.00                 0.21  
+3                0.00                 0.22  
+4                0.24                 4.58  
+5                4.70                 6.20  
+6                4.25                 5.58  
+7                3.62                 5.95  
+8                4.83                 6.31  
+9                4.51                 4.84  
+10               4.73                 6.04  
+11               5.12                 6.27  
+12               4.95                 6.55  
+13               5.07                 6.49  
+score-valid months: ['2023-06', '2023-07', '2023-11', '2023-12', '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07']
+train: ['2023-11', '2023-12', '2024-01', '2024-02', '2024-03', '2024-04'] | test: ['2024-05', '2024-06', '2024-07'] | early stress test: ['2023-06', '2023-07']
+
+Ending Cell 15-----------------------------------------
+Executing Cell 16--------------------------------------
+<Figure size 1870x374 with 4 Axes>
+Ending Cell 16-----------------------------------------
+Executing Cell 17--------------------------------------
+Ending Cell 17-----------------------------------------
+Executing Cell 18--------------------------------------
+candidates: 9,339 (EDA 9,339) | went dark: 3,028 (32.4%, EDA 32.4%) | median days dark: 3 (EDA 3)
+
+Ending Cell 18-----------------------------------------
+Executing Cell 19--------------------------------------
+Ending Cell 19-----------------------------------------
+Executing Cell 20--------------------------------------
+§2.1 sample: 9,310 of 9,339 candidates (29 bot-dominated dropped)
+
+                      n  median_baseline  nsfw_pct  censored_pct  long_run_median_ratio  inactive_2024_pct
+dark_bucket                                                                                               
+open               6289           235.09     21.10          0.00                   1.06               5.12
+≤2 days (planned)  1146           395.64      5.32          0.00                   1.11               0.96
+3–7 days           1204           375.14     13.37          0.00                   1.05               0.91
+8–14 days           377           355.55      6.10          0.00                   1.04               1.59
+>14 days            294           300.82     14.97         23.13                   0.90               8.50
+Ending Cell 20-----------------------------------------
+Executing Cell 21--------------------------------------
+<pandas.io.formats.style.Styler at 0x7a1899645bd0>
+               group    coef      lo      hi       p                               spec     n      pct   lo_pct   hi_pct
+0  ≤2 days (planned)  0.2569  0.1996  0.3143  0.0000            long run (Jan–Jul 2024)  9310  29.2943  22.0864  36.9278
+1           3–7 days  0.2180  0.1595  0.2766  0.0000            long run (Jan–Jul 2024)  9310  24.3644  17.2928  31.8623
+2          8–14 days  0.0738 -0.0269  0.1745  0.1509            long run (Jan–Jul 2024)  9310   7.6574  -2.6549  19.0620
+3           >14 days -0.3656 -0.5413 -0.1898  0.0000            long run (Jan–Jul 2024)  9310 -30.6187 -41.8017 -17.2870
+0  ≤2 days (planned)  0.1704  0.1246  0.2161  0.0000                 mid (Aug–Dec 2023)  9310  18.5762  13.2725  24.1281
+1           3–7 days  0.1220  0.0773  0.1667  0.0000                 mid (Aug–Dec 2023)  9310  12.9702   8.0319  18.1344
+2          8–14 days -0.0099 -0.0991  0.0794  0.8281                 mid (Aug–Dec 2023)  9310  -0.9839  -9.4378   8.2591
+3           >14 days -0.5917 -0.7602 -0.4232  0.0000                 mid (Aug–Dec 2023)  9310 -44.6592 -53.2410 -34.5025
+0  ≤2 days (planned)  0.2564  0.1990  0.3138  0.0000  long run, excl. still-dark Aug 31  9242  29.2308  22.0243  36.8629
+1           3–7 days  0.2191  0.1606  0.2777  0.0000  long run, excl. still-dark Aug 31  9242  24.5004  17.4223  32.0053
+2          8–14 days  0.0725 -0.0282  0.1732  0.1583  long run, excl. still-dark Aug 31  9242   7.5178  -2.7811  18.9078
+3           >14 days  0.0746 -0.0304  0.1796  0.1640  long run, excl. still-dark Aug 31  9242   7.7430  -2.9985  19.6740
+0  ≤2 days (planned)  0.0870  0.0480  0.1261  0.0000   long run, excl. inactive in 2024  8935   9.0931   4.9133  13.4394
+1           3–7 days  0.0231 -0.0187  0.0648  0.2793   long run, excl. inactive in 2024  8935   2.3319  -1.8537   6.6961
+2          8–14 days -0.0729 -0.1477  0.0019  0.0563   long run, excl. inactive in 2024  8935  -7.0277 -13.7293   0.1945
+3           >14 days -0.2213 -0.3148 -0.1279  0.0000   long run, excl. inactive in 2024  8935 -19.8548 -27.0034 -12.0062
+0  ≤2 days (planned)  0.0637  0.0240  0.1034  0.0017        long run, median regression  9310   6.5780   2.4279  10.8963
+1           3–7 days  0.0210 -0.0177  0.0597  0.2878        long run, median regression  9310   2.1217  -1.7563   6.1528
+2          8–14 days -0.0411 -0.1059  0.0237  0.2137        long run, median regression  9310  -4.0283 -10.0511   2.3977
+3           >14 days -0.1400 -0.2127 -0.0674  0.0002        long run, median regression  9310 -13.0677 -19.1590  -6.5174
+Dose-response (dark subreddits only): each doubling of (1 + days dark) changes long-run activity by -16.5% (95% CI -20.5% to -12.4%), p = 2.42e-13
+Closed or near-silent through 2024, difference vs similar-sized open subreddits (percentage points):
+
+               group   coef     lo     hi      p
+0  ≤2 days (planned) -3.166 -3.948 -2.385  0.000
+1           3–7 days -3.687 -4.456 -2.917  0.000
+2          8–14 days -2.586 -3.958 -1.213  0.000
+3           >14 days  3.804  0.533  7.076  0.023
+Matched check (dark minus nearest-size open subreddit, long run):
+
+                   size   mean    sem     pct
+dark_bucket                                  
+≤2 days (planned)  1146  0.329  0.046  38.912
+3–7 days           1204  0.265  0.049  30.295
+8–14 days           377 -0.020  0.075  -2.009
+>14 days            294 -0.361  0.125 -30.283
+Ending Cell 21-----------------------------------------
+Executing Cell 22--------------------------------------
+<Figure size 1650x462 with 2 Axes>
+Ending Cell 22-----------------------------------------
+Executing Cell 23--------------------------------------
+Ending Cell 23-----------------------------------------
+Executing Cell 24--------------------------------------
+               group  mllib_coef  statsmodels_coef
+0  ≤2 days (planned)      0.2569            0.2569
+1           3–7 days      0.2180            0.2180
+2          8–14 days      0.0738            0.0738
+3           >14 days     -0.3656           -0.3656
+                       R2            RMSE        
+                     mean     std    mean     std
+features                                         
+size + category    0.0161  0.0189  1.2145  0.0300
++ blackout length  0.0136  0.0298  1.2160  0.0355
+{'n_candidates': 9310,
+ 'n_dark': 3021,
+ 'long_run_pct_vs_open': {'≤2 days (planned)': 29.29,
+  '3–7 days': 24.36,
+  '8–14 days': 7.66,
+  '>14 days': -30.62},
+ 'long_run_ci_pct': {'≤2 days (planned)': [np.float64(22.09),
+   np.float64(36.93)],
+  '3–7 days': [np.float64(17.29), np.float64(31.86)],
+  '8–14 days': [np.float64(-2.65), np.float64(19.06)],
+  '>14 days': [np.float64(-41.8), np.float64(-17.29)]},
+ 'long_run_p': {'≤2 days (planned)': 1.65728268542776e-18,
+  '3–7 days': 2.8777416708317515e-13,
+  '8–14 days': 0.15094476342525576,
+  '>14 days': 4.573716259406346e-05},
+ 'long_run_median_pct_vs_open': {'≤2 days (planned)': 6.58,
+  '3–7 days': 2.12,
+  '8–14 days': -4.03,
+  '>14 days': -13.07},
+ 'closure_pp_vs_open': {'≤2 days (planned)': -3.17,
+  '3–7 days': -3.69,
+  '8–14 days': -2.59,
+  '>14 days': 3.8},
+ 'dose_pct_per_doubling': -16.53902177707462,
+ 'dose_p': 2.422387277198845e-13,
+ 'matched_pct': {'≤2 days (planned)': 38.91,
+  '3–7 days': 30.3,
+  '8–14 days': -2.01,
+  '>14 days': -30.28},
+ 'inactive_2024_pct': {'open': 5.12,
+  '≤2 days (planned)': 0.96,
+  '3–7 days': 0.91,
+  '8–14 days': 1.59,
+  '>14 days': 8.5},
+ 'gbt_delta_r2': -0.00246448158972327,
+ 'gbt_r2': {'+ blackout length': 0.013590847535377981,
+  'size + category': 0.016055329125101252}}
+Ending Cell 24-----------------------------------------
+Executing Cell 25--------------------------------------
+Ending Cell 25-----------------------------------------
+Executing Cell 26--------------------------------------
+[cache] built q7_meta_monthly in 104s
+
+[cache] built volume_by_cohort in 2s
+
+              n  n_overwrite         items  per_100k  overwrite_share
+month                                                                
+2023-06  258221          462  2.639917e+07   976.391            0.002
+2023-07  217777           16  2.839131e+07   766.999            0.000
+2023-08  259432            4  3.605782e+07   719.478            0.000
+2023-09  217849            1  3.083605e+07   706.472            0.000
+2023-10  201229            2  3.175841e+07   633.618            0.000
+2023-11  218005            0  3.454240e+07   631.123            0.000
+2023-12  202999            2  3.161988e+07   641.992            0.000
+2024-01  213645            2  3.182990e+07   671.202            0.000
+2024-02  226722            6  3.455935e+07   656.019            0.000
+2024-03  215335            6  3.372238e+07   638.534            0.000
+2024-04  203319            3  3.269582e+07   621.841            0.000
+2024-05  194670            3  3.263951e+07   596.415            0.000
+2024-06  198132            3  3.374419e+07   587.150            0.000
+2024-07  206188            0  3.534393e+07   583.376            0.000
+Ending Cell 26-----------------------------------------
+Executing Cell 27--------------------------------------
+<Figure size 1540x418 with 2 Axes>
+{'peak_month': '2023-06',
+ 'peak_vs_2024_mean': 1.5695658731745468,
+ 'june_overwrite_share_pct': 0.178916509501551,
+ 'later_overwrite_share_pct': 0.0013205392516192065}
+Ending Cell 27-----------------------------------------
+Executing Cell 28--------------------------------------
+Ending Cell 28-----------------------------------------
+Executing Cell 29--------------------------------------
+<Figure size 1430x462 with 2 Axes>
+         API & third-party apps  Blackout & protest  Moderators & admins  Leadership (spez)  IPO & stock  AI & data licensing  Ads, app & UX  Alternatives & leaving  Bots, spam & reposts
+month                                                                                                                                                                                     
+2023-06                    11.3                 9.1                 10.3                5.5          2.9                  1.1            8.3                     4.4                   5.5
+2023-07                     2.7                 2.6                  4.6                8.3          3.6                  0.9            6.3                     2.9                   4.9
+2023-08                     2.2                 1.3                  2.9                1.5          2.5                  0.8            6.3                     2.6                   4.0
+2023-09                     0.5                 1.0                  3.5                1.3          2.5                  0.8            4.0                     2.8                   3.1
+2023-10                     0.6                 1.1                  3.5                1.0          2.7                  1.0            4.0                     3.0                   2.9
+2023-11                     0.4                 1.1                  3.3                0.5          3.3                  1.0            4.2                     3.1                   3.4
+2023-12                     0.4                 0.9                  3.3                0.4          2.7                  2.2            3.6                     2.9                   2.9
+2024-01                     0.4                 0.9                  3.3                0.4          2.7                  2.2            3.5                     3.1                   2.8
+2024-02                     0.4                 1.0                  3.5                0.4          2.7                  2.1            3.4                     2.6                   2.5
+2024-03                     0.4                 1.0                  3.4                0.4          3.8                  1.3            3.4                     2.9                   2.4
+2024-04                     0.3                 1.0                  3.2                0.3          3.3                  1.2            3.3                     3.2                   2.4
+2024-05                     0.4                 1.1                  3.6                0.4          3.0                  1.4            3.3                     3.4                   2.9
+2024-06                     0.4                 1.1                  3.6                0.4          3.2                  1.4            3.4                     3.3                   2.7
+2024-07                     0.3                 0.9                  3.8                0.3          2.9                  1.3            3.1                     2.9                   2.7
+Ending Cell 29-----------------------------------------
+Executing Cell 30--------------------------------------
+Ending Cell 30-----------------------------------------
+Executing Cell 31--------------------------------------
+{'2023-06': 1500, '2023-07': 1500, '2023-08': 1500, '2023-09': 1500, '2023-10': 1500, '2023-11': 1500, '2023-12': 1500, '2024-01': 1500, '2024-02': 1500, '2024-03': 1500, '2024-04': 1500, '2024-05': 1500, '2024-06': 1500, '2024-07': 1500}
+
+topic  0 [video downloader / downloader / video]: video downloader, downloader, video, info feedback, dmca video, donate dmca, downloader twitter, feedback donate, view link, dmca
+topic  1 [time / good / need]: time, good, need, say, right, things, life, lot, said, better
+topic  2 [bot / best worst / webpage vote]: bot, best worst, webpage vote, bot wants, listening votes, view results, vote registered, check webpage, worst bots, votes check
+topic  3 [video / twitter / leaked]: video, twitter, leaked, video twitter, viral, onlyfans, viral twitter, onlyfans video, leaked video, watch
+topic  4 [que / la / en]: que, la, en, et, la publication, publication, le, se, je, pour
+topic  5 [click / spam / farming]: click, spam, farming, spammer, downvote, report, button, button selecting, algorithm suspend, click report
+topic  6 [yesstyle / coupon / codes]: yesstyle, coupon, codes, yesstyle coupon, code, coupons, yesstyle coupons, coupon codes, rewards code, rewards
+topic  7 [removed / content policy / violating content]: removed, content policy, violating content, account violating, removed account, violating, policy, content, copyright, notice
+topic  8 [fuck / spez / fuck spez]: fuck, spez, fuck spez, real, girl, model, chance, real chance, fans, save
+topic  9 [love / looking / chat]: love, looking, chat, new, dm, discord, play, send, message, let
+topic 10 [account / content policy / account violating]: account, content policy, account violating, removed account, violating content, new, violating, policy, content, old
+topic 11 [it's / don't / i'm]: it's, don't, i'm, that's, you're, i've, there's, sure, can't, i'm sure
+
+<Figure size 1430x506 with 2 Axes>
+Ending Cell 31-----------------------------------------
+Executing Cell 32--------------------------------------
+Ending Cell 32-----------------------------------------
+Executing Cell 33--------------------------------------
+Ending Cell 33-----------------------------------------
+Executing Cell 34--------------------------------------
+<Figure size 1540x440 with 2 Axes>
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+/tmp/ipykernel_4963/657742401.py:23: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  META_S[t] = META_S.text.str.contains("(?i)" + rx, regex=True)
+
+<Figure size 1540x418 with 2 Axes>
+{'gap_by_month': {'2023-06': -0.156,
+  '2023-07': -0.097,
+  '2023-08': -0.124,
+  '2023-09': -0.121,
+  '2023-10': -0.141,
+  '2023-11': -0.052,
+  '2023-12': -0.093,
+  '2024-01': -0.108,
+  '2024-02': -0.12,
+  '2024-03': -0.12,
+  '2024-04': -0.115,
+  '2024-05': -0.117,
+  '2024-06': -0.113,
+  '2024-07': -0.088},
+ 'gap_june': -0.1562486790927748,
+ 'gap_2024_mean': -0.1114516423400048,
+ 'june_meta_sent_if_overwrites_kept': -0.09112820859583154,
+ 'june_meta_sent_overwrites_removed': -0.09088142516153554,
+ 'dark_minus_open_2023_06_to_09': -0.01343282031513548}
+Ending Cell 34-----------------------------------------
+Executing Cell 35--------------------------------------
+Ending Cell 35-----------------------------------------
+Executing Cell 36--------------------------------------
+Ending Cell 36-----------------------------------------
+Executing Cell 37--------------------------------------
+  toxicity (cluster): 4,000/12,503 (166s)
+
+  toxicity (cluster): 8,000/12,503 (263s)
+
+  toxicity (cluster): 12,000/12,503 (346s)
+
+  toxicity (cluster): 12,503/12,503 (358s)
+
+  politeness (cluster): 4,000/12,503 (84s)
+
+  politeness (cluster): 8,000/12,503 (162s)
+
+  politeness (cluster): 12,000/12,503 (240s)
+
+  politeness (cluster): 12,503/12,503 (251s)
+
+  sarcasm (cluster): 4,000/12,503 (85s)
+
+  sarcasm (cluster): 8,000/12,503 (169s)
+
+  sarcasm (cluster): 12,000/12,503 (252s)
+
+  sarcasm (cluster): 12,503/12,503 (264s)
+
+
+--- highest toxicity
+  [1.00] r/funnymemes: Fucking liberals
+  [1.00] r/technology: Fuck you and your 23kc Omlet
+  [1.00] r/196: id shoot bullets out my ass and have fat fucking tits also finger heaters for hot chocolate :3
+
+--- highest politeness
+  [1.00] r/golf: Howdy! Love the idea of writing Have Fun on your glove. What I might suggest to partner with that is taking a few minutes to go deeper into 
+  [1.00] r/pcmasterrace: I would be putting this straight into my set up so I can actually run the game! I’ve been watching every update I can off this game, and I w
+  [1.00] r/cooking: The good warm feeling that gave me. Thank you! I’ve gotten a LOT of good tips and well wishes. Even making noodles or tea seemed so hard whe
+
+--- highest sarcasm
+  [0.97] r/196: that's fun, thanks
+  [0.95] r/meirl: now that's true allyship
+  [0.94] r/worldnews: Imagine crying about being subject to genocide while also claiming you're winning
+
+Ending Cell 37-----------------------------------------
+Executing Cell 38--------------------------------------
+<Figure size 1650x770 with 3 Axes>
+          toxicity  politeness  sarcasm
+category                               
+Gaming       0.076       0.213    0.249
+Hobbies      0.051       0.256    0.235
+Memes        0.150       0.181    0.302
+News         0.113       0.159    0.330
+Support      0.094       0.203    0.214
+Ending Cell 38-----------------------------------------
+Executing Cell 39--------------------------------------
+Ending Cell 39-----------------------------------------
+Executing Cell 40--------------------------------------
+            frozen months (placebo)  score-valid months
+tone                                                   
+politeness                    0.066              -0.017
+sarcasm                      -0.010               0.045
+toxicity                     -0.008               0.048
+     sample    outcome        tone  coef_per_sd      se       p                                               note
+0     valid  score_pct    toxicity       0.0026  0.0022  0.2349                                                   
+1     valid  score_pct  politeness      -0.0031  0.0023  0.1706                                                   
+2     valid  score_pct     sarcasm       0.0101  0.0037  0.0061                                                   
+3     valid  contro_pp    toxicity      -0.0333  0.1635  0.8389                                                   
+4     valid  contro_pp  politeness      -0.7102  0.1722  0.0000                                                   
+5     valid  contro_pp     sarcasm       0.2204  0.1428  0.1228                                                   
+6   placebo  score_pct    toxicity      -0.0009  0.0006  0.1531                                                   
+7   placebo  score_pct  politeness       0.0017  0.0008  0.0319                                                   
+8   placebo  score_pct     sarcasm       0.0003  0.0007  0.6226                                                   
+9   placebo  contro_pp    toxicity       0.0000  0.0000     NaN  no variance in outcome (scores frozen at posting)
+10  placebo  contro_pp  politeness       0.0000  0.0000     NaN  no variance in outcome (scores frozen at posting)
+11  placebo  contro_pp     sarcasm       0.0000  0.0000     NaN  no variance in outcome (scores frozen at posting)
+<Figure size 1430x396 with 2 Axes>
+Ending Cell 40-----------------------------------------
+Executing Cell 41--------------------------------------
+Ending Cell 41-----------------------------------------
+Executing Cell 42--------------------------------------
+<Figure size 1650x396 with 3 Axes>
+Target subreddits per cohort: {'dark': 16, 'open': 14}
+
+Ending Cell 42-----------------------------------------
+Executing Cell 43--------------------------------------
+Ending Cell 43-----------------------------------------
+Executing Cell 44--------------------------------------
+[cache] built scope_subs in 14s
+
+300 subreddits in scope; cohorts: {'open': 153, 'dark': 115, 'other': 32}
+
+[cache] built q13_posts 2023-06 in 17s
+
+[cache] built q13_posts 2023-07 in 17s
+
+[cache] built q13_posts 2023-08 in 18s
+
+[cache] built q13_posts 2023-09 in 15s
+
+[cache] built q13_posts 2023-10 in 15s
+
+[cache] built q13_posts 2023-11 in 13s
+
+[cache] built q13_posts 2023-12 in 12s
+
+[cache] built q13_posts 2024-01 in 12s
+
+[cache] built q13_posts 2024-02 in 13s
+
+[cache] built q13_posts 2024-03 in 12s
+
+[cache] built q13_posts 2024-04 in 12s
+
+[cache] built q13_posts 2024-05 in 12s
+
+[cache] built q13_posts 2024-06 in 11s
+
+[cache] built q13_posts 2024-07 in 12s
+
+Ending Cell 44-----------------------------------------
+Executing Cell 45--------------------------------------
+Ending Cell 45-----------------------------------------
+Executing Cell 46--------------------------------------
+[cache] built q13_label_by_month in 3s
+
+<Figure size 1430x374 with 2 Axes>
+         median_p95  median_p50  mean_viral_rate
+month                                           
+2023-06          96           2            0.053
+2023-07           4           1            0.051
+2023-08           1           1            0.003
+2023-09           1           1            0.001
+2023-10           1           1            0.024
+2023-11          59           1            0.051
+2023-12          53           1            0.052
+2024-01          38           1            0.051
+2024-02          62           1            0.050
+2024-03          65           1            0.051
+2024-04          60           1            0.051
+2024-05          58           1            0.051
+2024-06          54           1            0.051
+2024-07          65           1            0.052
+Ending Cell 46-----------------------------------------
+Executing Cell 47--------------------------------------
+Ending Cell 47-----------------------------------------
+Executing Cell 48--------------------------------------
+[cache] built q13_first_hour 2023-06 in 28s
+
+[cache] built q13_first_hour 2023-07 in 28s
+
+[cache] built q13_first_hour 2023-11 in 29s
+
+[cache] built q13_first_hour 2023-12 in 27s
+
+[cache] built q13_first_hour 2024-01 in 29s
+
+[cache] built q13_first_hour 2024-02 in 30s
+
+[cache] built q13_first_hour 2024-03 in 27s
+
+[cache] built q13_first_hour 2024-04 in 27s
+
+[cache] built q13_first_hour 2024-05 in 28s
+
+[cache] built q13_first_hour 2024-06 in 31s
+
+[cache] built q13_first_hour 2024-07 in 22s
+
+[cache] built q13_table in 12s
+
+601,047 posts | viral rate 5.194%
+
+             n   viral
+month                 
+2023-06  32277  0.0512
+2023-07  47080  0.0441
+2023-11  56776  0.0523
+2023-12  57421  0.0463
+2024-01  56548  0.0504
+2024-02  59701  0.0495
+2024-03  58416  0.0523
+2024-04  55938  0.0508
+2024-05  57622  0.0556
+2024-06  60414  0.0578
+2024-07  58854  0.0590
+Ending Cell 48-----------------------------------------
+Executing Cell 49--------------------------------------
+Ending Cell 49-----------------------------------------
+Executing Cell 50--------------------------------------
+Ending Cell 50-----------------------------------------
+Executing Cell 51--------------------------------------
+                             model       n  base_rate      AP  ROC_AUC    P@5%    lift
+0        title only (TF-IDF logit)  176890     0.0575  0.0993   0.6483  0.1279  2.2252
+1                        time only  176890     0.0575  0.0659   0.5363  0.0762  1.3261
+2             title lexical + time  176890     0.0575  0.0909   0.6357  0.1158  2.0147
+3                  first hour only  176890     0.0575  0.2721   0.7989  0.3409  5.9319
+4  full: title + time + first hour  176890     0.0575  0.3013   0.8240  0.3599  6.2624
+Ending Cell 51-----------------------------------------
+Executing Cell 52--------------------------------------
+<Figure size 1540x550 with 2 Axes>
+Ending Cell 52-----------------------------------------
+Executing Cell 53--------------------------------------
+Ending Cell 53-----------------------------------------
+Executing Cell 54--------------------------------------
+                                              split                     group      n  base_rate      AP  ROC_AUC    P@5%    lift
+0                                            cohort                      dark  56054     0.0579  0.3120   0.8166  0.3754  6.4854
+1                                            cohort                      open  99464     0.0670  0.3036   0.8076  0.3797  5.6656
+2                                            cohort                     other  21372     0.0120  0.1470   0.8377  0.1124  9.3803
+3                                       dark_bucket                  3–7 days  23887     0.0605  0.3353   0.8216  0.4104  6.7793
+4                                       dark_bucket                 8–14 days   4106     0.0665  0.2648   0.7605  0.3805  5.7226
+5                                       dark_bucket                  >14 days   4672     0.0501  0.2650   0.8222  0.2747  5.4842
+6                                       dark_bucket           not a candidate  21372     0.0120  0.1470   0.8377  0.1124  9.3803
+7                                       dark_bucket                      open  99464     0.0670  0.3036   0.8076  0.3797  5.6656
+8                                       dark_bucket         ≤2 days (planned)  23389     0.0552  0.3086   0.8251  0.3601  6.5195
+9                                             month                   2024-05  57622     0.0556  0.2895   0.8256  0.3426  6.1670
+10                                            month                   2024-06  60414     0.0578  0.3042   0.8243  0.3566  6.1716
+11                                            month                   2024-07  58854     0.0590  0.3108   0.8229  0.3800  6.4379
+12  stress test (model trained on 2023-11..2024-04)                   2023-07  47080     0.0441  0.0922   0.6682  0.1279  2.8998
+13  stress test (model trained on 2023-11..2024-04)     June 12–30 (blackout)  25167     0.0502  0.2660   0.8047  0.3188  6.3517
+14  stress test (model trained on 2023-11..2024-04)  June 1–11 (pre-blackout)   7110     0.0546  0.2640   0.8056  0.3155  5.7813
+Ending Cell 54-----------------------------------------
+Executing Cell 55--------------------------------------
+Ending Cell 55-----------------------------------------
+Executing Cell 56--------------------------------------
+[cache] built q14_table in 53s
+
+[cache] built q14_authors in 2s
+
+[cache] built q14_author_month 2023-06 in 11s
+
+[cache] built q14_author_month 2023-07 in 10s
+
+[cache] built q14_author_month 2023-08 in 11s
+
+[cache] built q14_author_month 2023-09 in 10s
+
+[cache] built q14_author_month 2023-10 in 10s
+
+[cache] built q14_author_month 2023-11 in 11s
+
+[cache] built q14_author_month 2023-12 in 10s
+
+[cache] built q14_author_month 2024-01 in 11s
+
+[cache] built q14_author_month 2024-02 in 11s
+
+[cache] built q14_author_month 2024-03 in 12s
+
+[cache] built q14_author_month 2024-04 in 11s
+
+[cache] built q14_author_month 2024-05 in 11s
+
+[cache] built q14_author_month 2024-06 in 10s
+
+[cache] built q14_author_month 2024-07 in 10s
+
+52,849 comments
+
+         controversial  downvoted  either
+month                                    
+2023-06         0.0279     0.0172  0.0435
+2023-07         0.0084     0.0042  0.0122
+2023-11         0.0235     0.0214  0.0441
+2023-12         0.0252     0.0181  0.0422
+2024-01         0.0222     0.0197  0.0408
+2024-02         0.0250     0.0178  0.0411
+2024-03         0.0250     0.0199  0.0431
+2024-04         0.0234     0.0157  0.0379
+2024-05         0.0245     0.0245  0.0473
+2024-06         0.0227     0.0194  0.0412
+2024-07         0.0254     0.0165  0.0405
+Ending Cell 56-----------------------------------------
+Executing Cell 57--------------------------------------
+            label                                            model      n  base_rate      AP  ROC_AUC    P@5%    lift
+0   controversial                         text only (TF-IDF logit)  14426     0.0242  0.0393   0.5978  0.0499  2.0639
+1   controversial  context only (thread position, time, subreddit)  14426     0.0242  0.0442   0.6783  0.0610  2.5225
+2   controversial                              author history only  14426     0.0242  0.0386   0.6060  0.0472  1.9492
+3   controversial                           text lexical + context  14426     0.0242  0.0451   0.6895  0.0513  2.1212
+4   controversial                    full: text + context + author  14426     0.0242  0.0544   0.7170  0.0735  3.0385
+5       downvoted                         text only (TF-IDF logit)  14426     0.0200  0.0269   0.5743  0.0333  1.6616
+6       downvoted  context only (thread position, time, subreddit)  14426     0.0200  0.0410   0.6815  0.0541  2.7001
+7       downvoted                              author history only  14426     0.0200  0.0319   0.6086  0.0416  2.0770
+8       downvoted                           text lexical + context  14426     0.0200  0.0428   0.6865  0.0596  2.9770
+9       downvoted                    full: text + context + author  14426     0.0200  0.0488   0.7272  0.0610  3.0462
+10         either                         text only (TF-IDF logit)  14426     0.0429  0.0615   0.5946  0.0707  1.6485
+11         either  context only (thread position, time, subreddit)  14426     0.0429  0.0886   0.7006  0.1082  2.5212
+12         either                              author history only  14426     0.0429  0.0735   0.6456  0.0957  2.2303
+13         either                           text lexical + context  14426     0.0429  0.0962   0.7061  0.1207  2.8122
+14         either                    full: text + context + author  14426     0.0429  0.1073   0.7324  0.1470  3.4263
+<Figure size 1760x418 with 3 Axes>
+Ending Cell 57-----------------------------------------
+Executing Cell 58--------------------------------------
+Ending Cell 58-----------------------------------------
+Executing Cell 59--------------------------------------
+More likely controversial: jersey, know you, tekken, see an, challenged, last week, that my, it lot, into your, shoe, is out, israel, so cool, defending, agree on, that awesome, don even, checking, monty, hear what, fine to, they finally, women, manipulation, do with
+Less likely controversial: full, did you, with the, re not, today, they have, totally, if you, happen, name, do that, usually, see, to say, know that
+
+  cohort     n  base_rate      AP  ROC_AUC    P@5%    lift
+0   dark  5182     0.0446  0.1029   0.7149  0.1506  3.3779
+1   open  8887     0.0415  0.1134   0.7460  0.1464  3.5258
+2  other   357     0.0532  0.1097   0.6956  0.1176  2.2105
+Ending Cell 59-----------------------------------------
+Executing Cell 60--------------------------------------
+Ending Cell 60-----------------------------------------
+Executing Cell 61--------------------------------------
+  toxicity (cluster): 4,000/6,000 (102s)
+
+/home/ubuntu/reddit-nlp-ml/.venv/lib/python3.11/site-packages/pyspark/sql/pandas/conversion.py:425: UserWarning: createDataFrame attempted Arrow optimization because 'spark.sql.execution.arrow.pyspark.enabled' is set to true; however, failed by the reason below:
+  Cannot convert pyarrow.lib.ChunkedArray to pyarrow.lib.Array
+Attempting non-optimization as 'spark.sql.execution.arrow.pyspark.fallback.enabled' is set to true.
+  warn(msg)
+
+  toxicity (cluster): 6,000/6,000 (146s)
+
+           label          features     n  base_rate      AP  ROC_AUC    P@5%    lift
+0  controversial  without toxicity  1800     0.0233  0.0592   0.6938  0.1000  4.2857
+1  controversial     with toxicity  1800     0.0233  0.0469   0.6857  0.0667  2.8571
+2         either  without toxicity  1800     0.0461  0.0948   0.6991  0.1333  2.8916
+3         either     with toxicity  1800     0.0461  0.0795   0.6602  0.0889  1.9277
+Ending Cell 61-----------------------------------------
+Executing Cell 62--------------------------------------
+Ending Cell 62-----------------------------------------
+Executing Cell 63--------------------------------------
+       question                                            finding                                           evidence                                            verdict
+0  Q5 (updated)  Blackout length vs activity through July 2024 ...  mean ≤2 days (planned): +29.3%; 3–7 days: +24....  Behaviour (comment counts do not depend on vot...
+1     Q6/ledger   Deleted-comment rate and score validity by month  deleted 3.08% (Jun 23) → 0.62% (Aug 23); froze...             Measurement change (collection timing)
+2            Q7                 Volume of talk about Reddit itself  peak 2023-06 at 1.6× the 2024 level (overwrite...          Real change (attention spike), text-based
+3            Q7                Protest overwrites in platform talk          0.2% of June texts vs 0.00% from Nov 2023  Measurement artifact (late collection preserve...
+4            Q7                  Sentiment gap toward the platform  gap June -0.156 vs 2024 mean -0.111; June with...  Real shift if the gap moves after removing ove...
+5            Q8                   Tone vs score (toxicity, per SD)        valid months +0.0026; frozen months -0.0009  Link exists only where votes were measured; fr...
+6           Q13               Virality is predictable before votes  AP 0.301 vs base 0.058 (title-only 0.099, firs...      Behavioural signal; compare by cohort in §5.4
+7           Q14            Controversy is predictable before votes                             AP 0.054 vs base 0.024  Behavioural signal; labels usable only in scor...
+Saved: /home/ubuntu/reddit-nlp-ml/results_nlp_ml/synthesis.csv /home/ubuntu/reddit-nlp-ml/results_nlp_ml/results.json and figures in /home/ubuntu/reddit-nlp-ml/results_nlp_ml/figs
+
+Ending Cell 63-----------------------------------------
+Executing Cell 64--------------------------------------
+Ending Cell 64-----------------------------------------
+Executing Cell 65--------------------------------------
+Ending Cell 65-----------------------------------------
+RUN_EXIT=0
