@@ -2,6 +2,12 @@
 
 **DATS 6450 Project · Group 8** - Chinaza Belolisa, Hala Abualtayeb, Divya Mistry
 
+## Combined team report
+
+[Download the combined report (HTML)](https://github.com/divyamistry2224/Reddit-Blackout-Big-Data-Analytics/raw/refs/heads/main/final-report-draft.html) · [View the Quarto source](final-report-draft.qmd)
+
+Open the downloaded file in a browser to explore the team’s exploratory analysis, natural language processing, and machine learning results. This version is a draft.
+
 ## The Story
 
 In June 2023, about a third of Reddit's active communities went dark to protest changes to Reddit's API pricing. Most came back within days, and by late summer they looked just like the communities that had stayed open.
