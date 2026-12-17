@@ -40,16 +40,16 @@ VADER Sentiment, Matplotlib, nbformat and nbclient.
 
 ## Notebooks
 
-- Eda-Divya.ipynb
-- nlp-q9-ai-sentiment.ipynb
-- nlp-q10-title-engagement.ipynb
-- ml-q15-user-clustering.ipynb
-- ml-q16-subreddit-health.ipynb
+- notebooks/eda/eda-divya.ipynb
+- notebooks/nlp/nlp-q9-ai-sentiment.ipynb
+- notebooks/nlp/nlp-q10-title-engagement.ipynb
+- notebooks/ml/ml-q15-user-clustering.ipynb
+- notebooks/ml/ml-q16-subreddit-health.ipynb
 
 ## Outputs
 
-Analytical tables are stored in outputs/final-divya/.
-Visualizations are stored in figures/final-divya/.
+Analytical tables are stored in outputs/tables/.
+Visualizations are stored in figures/.
 
 Raw Reddit records, credentials and private keys
 are excluded from the repository.
@@ -100,42 +100,42 @@ Execute commands from the repository root.
 
 ### AWS Aggregation
 
-    python scripts/01_aggregate_reddit.py --task both
+    python scripts/data/01_aggregate_reddit.py --task both
 
 Example monthly aggregation:
 
-    python scripts/01_aggregate_reddit.py --task q3 --month 2024-02
+    python scripts/data/01_aggregate_reddit.py --task q3 --month 2024-02
 
 ### AWS Feature Extraction
 
-    python scripts/05_extract_features.py --task q9 --month 2023-06
-    python scripts/05_extract_features.py --task q9 --month 2024-03
-    python scripts/05_extract_features.py --task q9 --month 2024-07
-    python scripts/05_extract_features.py --task q10 --month 2023-11
-    python scripts/05_extract_features.py --task q10 --month 2024-03
-    python scripts/05_extract_features.py --task q10 --month 2024-07
-    python scripts/05_extract_features.py --task q15 --month 2024-03
+    python scripts/data/05_extract_features.py --task q9 --month 2023-06
+    python scripts/data/05_extract_features.py --task q9 --month 2024-03
+    python scripts/data/05_extract_features.py --task q9 --month 2024-07
+    python scripts/data/05_extract_features.py --task q10 --month 2023-11
+    python scripts/data/05_extract_features.py --task q10 --month 2024-03
+    python scripts/data/05_extract_features.py --task q10 --month 2024-07
+    python scripts/data/05_extract_features.py --task q15 --month 2024-03
 
 Transfer the completed cached datasets before running
 the corresponding local analysis.
 
 ### Local Analysis
 
-    python scripts/02_q3_concentration.py
-    python scripts/12_q3_community_size.py
-    python scripts/03_q4_spikes.py
-    python scripts/08_q9_ai_sentiment.py
-    python scripts/09_q10_title_features.py
-    python scripts/10_q15_user_clustering.py
-    python scripts/06_q16_health.py
+    python scripts/analysis/02_q3_concentration.py
+    python scripts/analysis/12_q3_community_size.py
+    python scripts/analysis/03_q4_spikes.py
+    python scripts/analysis/08_q9_ai_sentiment.py
+    python scripts/analysis/09_q10_title_features.py
+    python scripts/analysis/10_q15_user_clustering.py
+    python scripts/analysis/06_q16_health.py
 
 After running Q4 spike detection locally, transfer
 q4_candidate_dates.csv and q4_individual_spikes.csv
-to outputs/final-divya/ on EC2.
+to outputs/tables/ on EC2.
 
 Run the following command on AWS:
 
-    python scripts/04_q4_nlp.py
+    python scripts/analysis/04_q4_nlp.py
 
 Download the generated NLP outputs before reviewing
 the representative titles and labeling shared events.
@@ -145,7 +145,7 @@ Cloud and local recomputation are disabled by default.
 
 ### Report Rendering
 
-    python scripts/22_integrate_report.py
+    python scripts/analysis/22_integrate_report.py
     quarto render final-report-draft.qmd --to html
 
 
@@ -169,7 +169,7 @@ are required. Credentials are not included in this repository.
 
 After running monthly aggregation on EC2:
 
-    bash scripts/07_export_aggregates.sh
+    bash scripts/data/07_export_aggregates.sh
 
 This downloads completed Parquet partitions and
 _SUCCESS markers into data/aggregates/.
@@ -178,7 +178,7 @@ _SUCCESS markers into data/aggregates/.
 
 Run on EC2:
 
-    bash scripts/11_run_extraction.sh
+    bash scripts/data/11_run_extraction.sh
 
 Q10 extraction also generates subreddit-level NSFW
 statistics for November 2023, March 2024 and July 2024.
@@ -205,23 +205,23 @@ These intermediate datasets are excluded from Git.
 
 After running local spike detection:
 
-    scp outputs/final-divya/q4_candidate_dates.csv "$REMOTE:$PROJECT/outputs/final-divya/"
-    scp outputs/final-divya/q4_individual_spikes.csv "$REMOTE:$PROJECT/outputs/final-divya/"
+    scp outputs/tables/q04/q4_candidate_dates.csv "$REMOTE:$PROJECT/outputs/tables/q04/"
+    scp outputs/tables/q04/q4_individual_spikes.csv "$REMOTE:$PROJECT/outputs/tables/q04/"
 
 Run on EC2:
 
-    python scripts/04_q4_nlp.py
+    python scripts/analysis/04_q4_nlp.py
 
 Download the three NLP results to the local
-outputs/final-divya/ directory:
+outputs/tables/q04/ directory:
 
     for file in q4_nlp_keywords.csv q4_nlp_example_titles.csv q4_nlp_title_counts.csv; do
-        scp "$REMOTE:$PROJECT/outputs/final-divya/$file" outputs/final-divya/
+        scp "$REMOTE:$PROJECT/outputs/tables/q04/$file" outputs/tables/q04/
     done
 
 Then generate the selected event evidence:
 
-    python scripts/24_q4_event_evidence.py
+    python scripts/analysis/24_q4_event_evidence.py
 
 The event labels are manually defined from keyword
 and title inspection. Raw sampled titles remain local.
@@ -230,7 +230,7 @@ and title inspection. Raw sampled titles remain local.
 
 After generating the cluster profiles:
 
-    python scripts/25_q15_cluster_labels.py
+    python scripts/analysis/25_q15_cluster_labels.py
 
 Cluster labels describe the fitted March 2024 model
 and should be reviewed if the model is retrained.

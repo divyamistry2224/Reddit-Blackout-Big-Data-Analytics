@@ -99,9 +99,9 @@ Recent activity trends and comment volume were particularly
 informative to the fitted model. Feature importance does
 not establish causal relationships.
 
-![Random Forest feature importance](figures/final-divya/q16_feature_importance.png)
+![Random Forest feature importance](figures/q16/q16_feature_importance.png)
 
-![Held-out test month confusion matrix](figures/final-divya/q16_confusion_matrix.png)
+![Held-out test month confusion matrix](figures/q16/q16_confusion_matrix.png)
 
 ## Limitations
 

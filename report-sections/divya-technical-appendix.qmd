@@ -156,13 +156,13 @@ therefore differ slightly across analyses.
 
 | Analysis | Source Code |
 |---|---|
-| Spark aggregation | [Aggregation script](scripts/01_aggregate_reddit.py) |
-| Q3 | [Concentration](scripts/02_q3_concentration.py) |
-| Q3 community size | [Size analysis](scripts/12_q3_community_size.py) |
-| Q4 | [Spike detection](scripts/03_q4_spikes.py) |
-| Q4 NLP | [Event verification](scripts/04_q4_nlp.py) |
-| Feature extraction | [Extraction script](scripts/05_extract_features.py) |
-| Q9 | [AI sentiment](scripts/08_q9_ai_sentiment.py) |
-| Q10 | [Title engagement](scripts/09_q10_title_features.py) |
-| Q15 | [User clustering](scripts/10_q15_user_clustering.py) |
-| Q16 | [Health forecasting](scripts/06_q16_health.py) |
+| Spark aggregation | [Aggregation script](scripts/data/01_aggregate_reddit.py) |
+| Q3 | [Concentration](scripts/analysis/02_q3_concentration.py) |
+| Q3 community size | [Size analysis](scripts/analysis/12_q3_community_size.py) |
+| Q4 | [Spike detection](scripts/analysis/03_q4_spikes.py) |
+| Q4 NLP | [Event verification](scripts/analysis/04_q4_nlp.py) |
+| Feature extraction | [Extraction script](scripts/data/05_extract_features.py) |
+| Q9 | [AI sentiment](scripts/analysis/08_q9_ai_sentiment.py) |
+| Q10 | [Title engagement](scripts/analysis/09_q10_title_features.py) |
+| Q15 | [User clustering](scripts/analysis/10_q15_user_clustering.py) |
+| Q16 | [Health forecasting](scripts/analysis/06_q16_health.py) |

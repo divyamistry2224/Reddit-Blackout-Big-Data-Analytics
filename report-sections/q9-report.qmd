@@ -9,7 +9,7 @@ matching and normalized their frequency per 1,000 eligible
 comments. VADER compound scores were used to evaluate
 sentiment within sampled AI-related discussions.
 
-![Normalized AI mention rates](figures/final-divya/q9_ai_mentions.png)
+![Normalized AI mention rates](figures/q09/q9_ai_mentions.png)
 
 | Category | June 2023 | March 2024 | July 2024 |
 |---|---:|---:|---:|
@@ -29,7 +29,7 @@ in March 2024, while education, art and writing showed
 different temporal patterns. The sampled observations
 do not indicate uniform diffusion across categories.
 
-![AI-related comment sentiment](figures/final-divya/q9_ai_sentiment.png)
+![AI-related comment sentiment](figures/q09/q9_ai_sentiment.png)
 
 Technology sentiment remained relatively stable.
 Education sentiment increased from 0.235 to 0.301,

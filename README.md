@@ -4,6 +4,10 @@
 
 ## Combined team report
 
+Run commands from the repository root. Notebooks locate the root automatically. See [figures](figures/) and [tables](outputs/tables/) by question, [summary](outputs/summary/), [model experiments](outputs/model_experiments/), [executed notebook](outputs/executed-notebooks/) and [logs](outputs/logs/). Older results with matching filenames are retained under `early/` or `report/`.
+
+For cluster deployment, place the checkout at `~/reddit-nlp-ml` on the Ubuntu driver and run the launchers with Bash.
+
 [Download the combined report (HTML)](https://github.com/divyamistry2224/Reddit-Blackout-Big-Data-Analytics/raw/refs/heads/main/final-report-draft.html) · [View the Quarto source](final-report-draft.qmd)
 
 Open the downloaded file in a browser to explore the team’s exploratory analysis, natural language processing, and machine learning results. This version is a draft.
@@ -99,11 +103,11 @@ source .venv/bin/activate
 uv pip install "pyspark==4.0.1" pandas numpy pyarrow matplotlib scipy scikit-learn vaderSentiment s3fs ipykernel nbconvert
 ```
 
-**Data access.** The raw data is read directly from `s3://adg-reddit-data/parquet/` in `us-east-1`. The bucket is requester-pays, so reads are billed to your AWS account and you need credentials that the default AWS provider chain can find. `data-download.ipynb` shows how to copy the dataset into your own bucket instead.
+**Data access.** The raw data is read directly from `s3://adg-reddit-data/parquet/` in `us-east-1`. The bucket is requester-pays, so reads are billed to your AWS account and you need credentials that the default AWS provider chain can find. `notebooks/setup/data-download.ipynb` shows how to copy the dataset into your own bucket instead.
 
 **Running the analysis.** Everything runs from the repository root.
 
-- The EDA notebooks (`EDA-Hala.ipynb`, `Eda-Divya.ipynb`, `eda-chinaza.ipynb`) and the NLP and modeling notebooks (`nlp-q11-framing.ipynb`, `nlp-q12-migration.ipynb`, `ml-q17-bots.ipynb`, `ml-q18-newcomer-return.ipynb`) run top to bottom in Jupyter.
-- The extended concentration and spike analyses run as numbered scripts in `scripts/`, starting with `python scripts/01_aggregate_reddit.py`, which builds the monthly aggregates on EC2.
-- The blackout, tone, virality and controversy analyses live in `Hala - NLP/MLP/scripts/reddit_nlp_ml.ipynb`. They run on a single machine with `run_full.sh` or on a Spark standalone cluster with `cluster.sh up` followed by `run_cluster.sh`.
+- The EDA notebooks (`notebooks/eda/eda-hala.ipynb`, `notebooks/eda/eda-divya.ipynb`, `notebooks/eda/eda-chinaza.ipynb`) and the NLP and modeling notebooks (`notebooks/nlp/nlp-q11-framing.ipynb`, `notebooks/nlp/nlp-q12-migration.ipynb`, `notebooks/ml/ml-q17-bots.ipynb`, `notebooks/ml/ml-q18-newcomer-return.ipynb`) run top to bottom in Jupyter.
+- The extended concentration and spike analyses run as numbered scripts in `scripts/data/` and `scripts/analysis/`, starting with `python scripts/data/01_aggregate_reddit.py`, which builds the monthly aggregates on EC2.
+- The blackout, tone, virality and controversy analyses live in `notebooks/combined/reddit_nlp_ml.ipynb`. They run on a single machine with `bash scripts/reddit_nlp_ml/run_full.sh` or on a Spark standalone cluster with `bash scripts/reddit_nlp_ml/cluster.sh up` followed by `bash scripts/reddit_nlp_ml/run_cluster.sh`.
 - The report is rendered with `quarto render eda-report.qmd`.

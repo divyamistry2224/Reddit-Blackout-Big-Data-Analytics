@@ -1,5 +1,5 @@
 .venv/
-data/
+/data/
 eda_cache/
 nlp_ml_cache/
 *.parquet

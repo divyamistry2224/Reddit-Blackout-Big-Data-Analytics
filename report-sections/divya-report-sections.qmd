@@ -13,13 +13,13 @@ Titles containing question marks had a high-engagement rate
 of 11.55%, compared with 7.29% for titles without question
 marks, a difference of 4.26 percentage points.
 
-![Title features and engagement](figures/final-divya/q10_title_features.png)
+![Title features and engagement](figures/q10/q10_title_features.png)
 
 Title length had a Spearman correlation of 0.045
 (p = 3.48e-37), indicating a statistically significant
 but practically weak relationship with engagement.
 
-![Title length and engagement](figures/final-divya/q10_title_length.png)
+![Title length and engagement](figures/q10/q10_title_length.png)
 
 These findings suggest that linguistic characteristics are
 associated with engagement, although community context,
@@ -39,7 +39,7 @@ Models with three to six clusters were evaluated.
 The six-cluster model achieved the highest tested
 silhouette score of 0.4593.
 
-![Cluster selection](figures/final-divya/q15_cluster_selection.png)
+![Cluster selection](figures/q15/q15_cluster_selection.png)
 
 | Behavioral archetype | Authors | Share |
 |---|---:|---:|
@@ -50,14 +50,14 @@ silhouette score of 0.4593.
 | Occasional submitters | 17,925 | 20.57% |
 | Mixed casual contributors | 7,198 | 8.26% |
 
-![Behavioral archetype distribution](figures/final-divya/q15_cluster_distribution.png)
+![Behavioral archetype distribution](figures/q15/q15_cluster_distribution.png)
 
 Occasional commenters form the largest cluster.
 Cross-community power contributors represent 8.73%
 of the sample but have median activity of 69 comments,
 20 active days and participation in 17 communities.
 
-![PCA visualization of user clusters](figures/final-divya/q15_user_clusters.png)
+![PCA visualization of user clusters](figures/q15/q15_user_clusters.png)
 
 These results demonstrate heterogeneity in observed
 participation patterns. However, inactive lurkers cannot

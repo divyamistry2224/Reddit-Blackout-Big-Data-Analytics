@@ -54,9 +54,9 @@ analysis, including all dates tied at the selection
 boundary. This produced six dates and 84 unique
 community-date pairs.
 
-![Daily cross-subreddit activity spikes](figures/final-divya/q4_cross_subreddit_spikes.png)
+![Daily cross-subreddit activity spikes](figures/q04/q4_cross_subreddit_spikes.png)
 
-![Highest-ranked activity spike dates](figures/final-divya/q4_top_spike_dates.png)
+![Highest-ranked activity spike dates](figures/q04/q4_top_spike_dates.png)
 
 ## NLP Event Verification
 

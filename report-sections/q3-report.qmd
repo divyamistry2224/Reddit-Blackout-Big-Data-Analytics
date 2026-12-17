@@ -23,7 +23,7 @@ The current analysis covers 14 months.
 | 2024-06 | 17,630 | 14.74% | 15.52% |
 | 2024-07 | 17,630 | 14.91% | 15.68% |
 
-![Monthly concentration](figures/final-divya/q3_monthly_trend.png)
+![Monthly concentration](figures/q03/q3_monthly_trend.png)
 
 
 ## Changes in Concentration
@@ -40,7 +40,7 @@ The median within-community change was +0.67
 percentage points, and 57.11% of matched communities
 experienced increased concentration.
 
-![Within-community concentration changes](figures/final-divya/q3_concentration_change.png)
+![Within-community concentration changes](figures/q03/q3_concentration_change.png)
 
 Large communities exhibited median concentration
 approximately 6.08 percentage points higher than
@@ -63,7 +63,7 @@ throughout the observation period.
 | 1,000-9,999 | 6,653 | 16.54% |
 | 10,000+ | 790 | 18.96% |
 
-![Concentration by community size](figures/final-divya/q3_community_size.png)
+![Concentration by community size](figures/q03/q3_community_size.png)
 
 The results show how participation is concentrated among a small proportion of active contributors.
 

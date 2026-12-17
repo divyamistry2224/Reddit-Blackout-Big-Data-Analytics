@@ -157,7 +157,7 @@ def cached(name, build, spark=None):
 
 def save(fig, name):
     fig.tight_layout()
-    fig.savefig(FIG_DIR / f"{name}.png", dpi=150, bbox_inches="tight")
+    fig.savefig(FIG_DIR / name.split("_")[0] / f"{name}.png", dpi=150, bbox_inches="tight")
     plt.show()
 
 

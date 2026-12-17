@@ -66,7 +66,7 @@ This report presents initial exploratory data analysis (EDA) of 14 months of Red
 
 : Row counts for June–September 2023 (984 million comments and 168 million submissions in total) {#tbl-rows}
 
-![Rows per month, June–September 2023](figures/report/overview_rows_per_month.png){#fig-rows width="85%"}
+![Rows per month, June–September 2023](figures/overview/overview_rows_per_month.png){#fig-rows width="85%"}
 
 ## Cleaning Rules
 
@@ -131,7 +131,7 @@ This analysis covers 30 subreddits in five categories (six per category), using 
 - **Support subreddits are the most reliable source of replies.** Only 20% of support posts go unanswered, and 90% of answered posts receive their first reply within an hour.
 - **Meme posts receive the slowest responses.** The median time to first comment is 21 minutes (about five hours at the 90th percentile), and half of meme posts receive no comments.
 
-![Posting volume, comments per post, and time to first comment by hour of day and day of week (US Eastern time)](figures/report/q1_engagement_by_time.png){#fig-q1-time}
+![Posting volume, comments per post, and time to first comment by hour of day and day of week (US Eastern time)](figures/q01/q1_engagement_by_time.png){#fig-q1-time}
 
 All categories follow a **common daily cycle** (@fig-q1-time): activity is lowest between 3:00 and 5:00 a.m. Eastern and highest between noon and 3:00 p.m. Posting time matters most for news: posts made between 7:00 and 10:00 a.m. average 55–59 comments, roughly twice as many as posts made after midnight. Day-of-week effects are small; weekend news posts are fewer in number but receive slightly more comments each.
 
@@ -153,7 +153,7 @@ All categories follow a **common daily cycle** (@fig-q1-time): activity is lowes
 
 This analysis pools data from **November 2023–July 2024** (see @tbl-collection): 314 million cleaned posts in 1.26 million subreddits. A deterministic 0.5% sample (1.57 million posts) is used for post-level plots.
 
-![Score versus number of comments (0.5% sample), with the median comment count per score bin](figures/report/q2_score_vs_comments.png){#fig-q2-scatter width="75%"}
+![Score versus number of comments (0.5% sample), with the median comment count per score bin](figures/q02/q2_score_vs_comments.png){#fig-q2-scatter width="75%"}
 
 | Group | Posts | Spearman ρ | Pearson r (log–log) |
 |---|---:|---:|---:|
@@ -184,9 +184,9 @@ In news and meme subreddits, posts that receive upvotes also tend to receive com
 
 : Selected subreddits with the highest comments-per-upvote ratios (SFW subreddits with at least 3,150 posts; Reddit-wide ratio: 0.19) {#tbl-q2-ratio}
 
-![Top 20 subreddits by comments per upvote](figures/report/q2_top_comment_upvote_ratio.png){#fig-q2-ratio width="70%"}
+![Top 20 subreddits by comments per upvote](figures/q02/q2_top_comment_upvote_ratio.png){#fig-q2-ratio width="70%"}
 
-![Comments per upvote versus share of controversial comments in the 30 target subreddits](figures/report/q2_ratio_vs_controversial.png){#fig-q2-contro width="80%"}
+![Comments per upvote versus share of controversial comments in the 30 target subreddits](figures/q02/q2_ratio_vs_controversial.png){#fig-q2-contro width="80%"}
 
 **A high comments-per-upvote ratio does not by itself indicate debate.** Across the 30 target subreddits, the ratio is essentially unrelated to the share of controversial comments (Spearman ρ = −0.11). Support subreddits have the highest ratios but few controversial comments (0.2–4%), whereas news subreddits have low ratios but the highest levels of disagreement (9–10% of comments flagged in r/news, r/worldnews, and r/europe).
 
@@ -201,7 +201,7 @@ For each subreddit and month, authors are ranked by comment count, and the share
 
 : Top-1% comment share across matched communities {#tbl-q3-summary}
 
-![Distribution of the top-1% share (left) and the change from June to July (right)](figures/report/q3_distribution_and_changes.png){#fig-q3-dist}
+![Distribution of the top-1% share (left) and the change from June to July (right)](figures/q03/q3_distribution_and_changes.png){#fig-q3-dist}
 
 | Subreddit | June (%) | July (%) | Change (pp) | Comments (both months) |
 |---|---:|---:|---:|---:|
@@ -218,7 +218,7 @@ For each subreddit and month, authors are ranked by comment count, and the share
 
 : Top-1% share in the largest communities {#tbl-q3-largest}
 
-![Top-1% share in the 10 largest communities, June and July 2023](figures/report/q3_largest_communities.png){#fig-q3-largest width="85%"}
+![Top-1% share in the 10 largest communities, June and July 2023](figures/q03/q3_largest_communities.png){#fig-q3-largest width="85%"}
 
 - In a typical community, **roughly 1 in 100 commenters writes about 1 in 7 comments**. In r/wallstreetbets and r/teenagers, the top 1% write more than 40% of comments.
 - **Concentration increased slightly.** It rose in 53.5% of communities, with a median change of +0.27 percentage points.
@@ -228,7 +228,7 @@ For each subreddit and month, authors are ranked by comment count, and the share
 
 This analysis covers the 500 most active communities in June–July 2023. Daily activity is defined as the number of eligible comments plus submissions per day (UTC). A **spike** is a day on which a community has at least 100 records, at least twice its trailing 28-day mean, a z-score above 3, and a baseline of at least 20 records per day. Detection begins on June 29, the first day with a complete baseline.
 
-![Total daily activity (top) and number of communities spiking on the same day (bottom)](figures/report/q4_cross_subreddit_spikes.png){#fig-q4}
+![Total daily activity (top) and number of communities spiking on the same day (bottom)](figures/q04/report/q4_cross_subreddit_spikes.png){#fig-q4}
 
 | Date | Spiking communities | Share of eligible communities (%) | Notable spikes (activity relative to baseline) |
 |---|---:|---:|---|
@@ -259,9 +259,9 @@ A subreddit is a **candidate** if it averaged at least 100 comments per day from
 
 : Subreddits that went dark and the duration of the blackout {#tbl-q5-dark}
 
-![Days until subreddits that went dark returned to 50% of baseline](figures/report/q5_days_dark.png){#fig-q5-days width="80%"}
+![Days until subreddits that went dark returned to 50% of baseline](figures/q05/q5_days_dark.png){#fig-q5-days width="80%"}
 
-![Weekly activity relative to the pre-blackout baseline for subreddits that went dark and those that stayed open](figures/report/q5_recovery_curves.png){#fig-q5-curves}
+![Weekly activity relative to the pre-blackout baseline for subreddits that went dark and those that stayed open](figures/q05/q5_recovery_curves.png){#fig-q5-curves}
 
 | Group | Subreddits | Median stable level | Settled below 80% of baseline (%) | Median weeks to stability | Never stable (%) |
 |---|---:|---:|---:|---:|---:|
@@ -270,7 +270,7 @@ A subreddit is a **candidate** if it averaged at least 100 comments per day from
 
 : Long-run outcomes by group {#tbl-q5-comp}
 
-![Stable level relative to the pre-blackout baseline](figures/report/q5_stable_level.png){#fig-q5-stable width="55%"}
+![Stable level relative to the pre-blackout baseline](figures/q05/q5_stable_level.png){#fig-q5-stable width="55%"}
 
 | Subreddit | Baseline comments per day | Days dark | Stable level | Weeks to stability |
 |---|---:|---:|---:|---:|
@@ -306,9 +306,9 @@ A subreddit is a **candidate** if it averaged at least 100 comments per day from
 : Removal and deletion rates by month {#tbl-q6-rates}
 
 ::: {layout-ncol="2"}
-![Comments (7-day rolling rate)](figures/report/q6_removal_rates_daily.png){#fig-q6-daily}
+![Comments (7-day rolling rate)](figures/q06/q6_removal_rates_daily.png){#fig-q6-daily}
 
-![Submissions by month](figures/report/q6_submission_removal_monthly.png){#fig-q6-monthly}
+![Submissions by month](figures/q06/q6_submission_removal_monthly.png){#fig-q6-monthly}
 :::
 
 **The share of deleted content drops in mid-July 2023, when the collection delay falls to zero** (see @tbl-collection). This decline is an artifact of the collection process rather than a change in behavior. Removal rates also decline, but much less sharply.
@@ -322,7 +322,7 @@ For 9,764 subreddits averaging at least 100 comments per day, a **removal spike*
 
 : Activity around removal spikes {#tbl-q6-spikes}
 
-![Median change in activity by decile of change in removal rate](figures/report/q6_removal_vs_activity.png){#fig-q6-deciles width="85%"}
+![Median change in activity by decile of change in removal rate](figures/q06/q6_removal_vs_activity.png){#fig-q6-deciles width="85%"}
 
 Activity declines slightly in weeks with removal spikes, but the overall relationship is weak (Spearman ρ = 0.013 between the change in removal rate and the change in activity the following week).
 
